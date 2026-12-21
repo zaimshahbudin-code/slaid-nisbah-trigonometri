@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="ptBg" cx="50%" cy="40%" r="68%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="55%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </radialGradient>
+    <linearGradient id="ptSkin" x1="20%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ebb0b8"/>
+      <stop offset="58%" stop-color="#d6818e"/>
+      <stop offset="100%" stop-color="#b55d6d"/>
+    </linearGradient>
+    <linearGradient id="steelMug" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="35%" stop-color="#f8fafc"/>
+      <stop offset="70%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="tehStream" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="45%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <pattern id="batikPt" width="36" height="36" patternUnits="userSpaceOnUse">
+      <rect width="36" height="36" fill="#7c2d12"/>
+      <circle cx="18" cy="18" r="10" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+      <circle cx="18" cy="18" r="4" fill="#fde047"/>
+      <circle cx="0" cy="0" r="6" fill="#b45309"/>
+      <circle cx="36" cy="36" r="6" fill="#b45309"/>
+      <circle cx="36" cy="0" r="6" fill="#b45309"/>
+      <circle cx="0" cy="36" r="6" fill="#b45309"/>
+    </pattern>
+    <clipPath id="ptBatikClip">
+      <path d="M 122 396 C 178 380 332 380 390 398 L 412 512 L 100 512 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Warm Mamak Underwater Backdrop -->
+  <rect width="512" height="512" fill="url(#ptBg)"/>
+  <g opacity="0.16" fill="#fef08a">
+    <polygon points="256,256 0,0 130,0"/>
+    <polygon points="256,256 210,0 320,0"/>
+    <polygon points="256,256 410,0 512,50"/>
+    <polygon points="256,256 512,180 512,300"/>
+  </g>
+  <!-- Hanging Mamak Tea Strainers Silhouette -->
+  <g opacity="0.22" fill="#431407">
+    <rect x="44" y="0" width="6" height="90"/>
+    <ellipse cx="47" cy="94" rx="26" ry="8"/>
+    <path d="M 24 96 Q 47 166 70 96 Z"/>
+    <rect x="454" y="0" width="6" height="72"/>
+    <ellipse cx="457" cy="76" rx="22" ry="7"/>
+    <path d="M 437 78 Q 457 138 477 78 Z"/>
+  </g>
+  <!-- Ocean Bubbles -->
+  <g fill="rgba(255,255,255,0.22)" stroke="#fef3c7" stroke-width="2.8">
+    <circle cx="96" cy="84" r="14"/>
+    <circle cx="410" cy="118" r="18"/>
+    <circle cx="386" cy="160" r="9"/>
+    <circle cx="458" cy="240" r="12"/>
+  </g>
+
+  <!-- CHUNKY DUSTY-PINK STARFISH BODY -->
+  <g stroke="#141226" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Starfish Upper Cone Head + Wide Chunky Torso + Thick Arms -->
+    <path d="M 256 44
+             C 292 44 316 112 332 186
+             C 372 204 414 236 436 276
+             C 444 298 422 326 392 316
+             C 376 310 364 302 356 296
+             C 376 348 394 384 398 430
+             L 114 430
+             C 118 380 134 344 156 294
+             C 134 268 92 222 86 178
+             C 84 152 114 140 132 162
+             C 148 182 166 202 182 214
+             C 198 134 220 44 256 44 Z"
+          fill="url(#ptSkin)"/>
+    <!-- Cel Shadow Along Right Contour -->
+    <path d="M 272 56 C 304 82 322 140 330 190 C 316 188 308 214 314 268 C 324 318 352 364 364 416 L 392 416 C 388 376 372 340 352 292 C 370 302 394 314 414 304 C 430 296 434 282 426 268 C 406 236 368 206 330 188 C 314 114 294 64 272 56 Z"
+          fill="#9f4858" opacity="0.34" stroke="none"/>
+  </g>
+  <!-- Starfish Subtle Texture Speckles -->
+  <g fill="#9f4858" opacity="0.36">
+    <circle cx="242" cy="96" r="5"/><circle cx="272" cy="112" r="4"/>
+    <circle cx="222" cy="130" r="4.5"/><circle cx="294" cy="142" r="5"/>
+  </g>
+
+  <!-- MAMAK SINGLET + GOOD MORNING TOWEL ON SHOULDER -->
+  <g stroke="#141226" stroke-width="7" stroke-linejoin="round">
+    <path d="M 164 272 L 198 272 C 216 318 296 318 314 272 L 348 272 L 388 404 C 314 420 198 420 124 404 Z" fill="#f8fafc"/>
+    <path d="M 326 276 L 346 276 L 382 400 L 336 406 Z" fill="#e2e8f0" stroke="none"/>
+    <!-- Red-Striped Good Morning Mamak Towel Over Right Shoulder -->
+    <path d="M 310 264 C 336 254 358 264 364 290 L 372 372 L 320 376 L 314 290 Z" fill="#fefce8"/>
+    <path d="M 317 346 L 369 342 M 319 358 L 371 354" stroke="#dc2626" stroke-width="5.5"/>
+  </g>
+
+  <!-- KAIN BATIK SARUNG -->
+  <g>
+    <g clip-path="url(#ptBatikClip)">
+      <rect x="98" y="378" width="320" height="136" fill="url(#batikPt)"/>
+      <path d="M 328 386 L 412 386 L 418 512 L 322 512 Z" fill="#431407" opacity="0.35"/>
+    </g>
+    <path d="M 122 396 C 178 380 332 380 390 398 L 412 512 L 100 512 Z" fill="none" stroke="#141226" stroke-width="8"/>
+    <path d="M 122 396 C 184 378 328 378 390 398 C 392 414 388 424 376 426 C 320 412 192 412 136 426 C 124 422 120 410 122 396 Z"
+          fill="#b45309" stroke="#141226" stroke-width="7"/>
+  </g>
+
+  <!-- SMUG CONFIDENTLY-CLUELESS FACE + MISAI NIPIS -->
+  <g>
+    <!-- Thick Expressive Smug Brows -->
+    <path d="M 196 154 C 212 142 232 144 246 156" fill="none" stroke="#27141a" stroke-width="11" stroke-linecap="round"/>
+    <path d="M 268 158 C 284 148 302 150 316 164" fill="none" stroke="#27141a" stroke-width="11" stroke-linecap="round"/>
+
+    <!-- Half-Lidded Confident Vacant Eyes -->
+    <ellipse cx="226" cy="188" rx="24" ry="26" fill="#ffffff" stroke="#141226" stroke-width="6"/>
+    <ellipse cx="284" cy="188" rx="24" ry="26" fill="#ffffff" stroke="#141226" stroke-width="6"/>
+    <!-- Slightly Off-Kilter Goofy Pupils -->
+    <circle cx="220" cy="192" r="8" fill="#141226"/>
+    <circle cx="290" cy="186" r="8" fill="#141226"/>
+    <circle cx="218" cy="189" r="3" fill="#ffffff"/>
+    <circle cx="288" cy="183" r="3" fill="#ffffff"/>
+    <!-- Heavy Smug Eyelids -->
+    <path d="M 200 180 L 252 184 L 250 162 C 234 156 210 160 200 180 Z" fill="#d6818e" stroke="#141226" stroke-width="5.5"/>
+    <path d="M 260 184 L 310 180 C 302 160 278 156 260 164 Z" fill="#d6818e" stroke="#141226" stroke-width="5.5"/>
+
+    <!-- Thin Neat Malaysian Misai Nipis! -->
+    <path d="M 220 228 Q 255 214 292 228 Q 256 226 220 228 Z" fill="#1e1b2e" stroke="#141226" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Confident Goofy Smile -->
+    <path d="M 222 244 Q 256 268 294 242" fill="none" stroke="#141226" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M 278 248 L 288 260 L 294 244 Z" fill="#ffffff" stroke="#141226" stroke-width="4"/>
+  </g>
+
+  <!-- ICONIC PROP: 40-METER FROTHY TEH TARIK STREAM BETWEEN TWO STAINLESS-STEEL MUGS! -->
+  <g>
+    <!-- Dramatic Sweeping Frothy Teh Tarik Arc -->
+    <path d="M 102 146 C 180 78 378 86 424 276" fill="none" stroke="#141226" stroke-width="28" stroke-linecap="round"/>
+    <path d="M 102 146 C 180 78 378 86 424 276" fill="none" stroke="url(#tehStream)" stroke-width="18" stroke-linecap="round"/>
+    <path d="M 114 140 C 186 84 366 94 418 268" fill="none" stroke="#fef3c7" stroke-width="5" stroke-linecap="round" stroke-dasharray="22 14"/>
+
+    <!-- Top Left Stainless Steel Mug (Raised High) -->
+    <g transform="translate(88,146) rotate(26)">
+      <path d="M -28 -32 L 28 -32 L 24 34 C 24 40 -24 40 -24 34 Z" fill="url(#steelMug)" stroke="#141226" stroke-width="6.5" stroke-linejoin="round"/>
+      <path d="M -28 -18 C -46 -18 -46 18 -26 18" fill="none" stroke="#141226" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="0" cy="-32" rx="28" ry="8" fill="#d97706" stroke="#141226" stroke-width="5"/>
+    </g>
+
+    <!-- Bottom Right Stainless Steel Mug (Catching Frothy Teh!) -->
+    <g transform="translate(422,306) rotate(-14)">
+      <path d="M -32 -32 L 32 -32 L 27 40 C 27 48 -27 48 -27 40 Z" fill="url(#steelMug)" stroke="#141226" stroke-width="6.5" stroke-linejoin="round"/>
+      <path d="M 30 -16 C 50 -16 50 20 28 20" fill="none" stroke="#141226" stroke-width="7" stroke-linecap="round"/>
+      <!-- Thick Frothy Teh Tarik Foam Overflowing! -->
+      <path d="M -34 -30 C -38 -48 -14 -52 -4 -42 C 6 -56 34 -50 34 -30 C 18 -20 -18 -20 -34 -30 Z"
+            fill="#fef3c7" stroke="#141226" stroke-width="5.5"/>
+    </g>
+    <!-- Flying Froth Splash Drops -->
+    <g fill="#fef3c7" stroke="#141226" stroke-width="3.5">
+      <circle cx="386" cy="244" r="7"/>
+      <circle cx="458" cy="248" r="6"/>
+      <circle cx="370" cy="264" r="5"/>
+    </g>
+  </g>
+</svg>

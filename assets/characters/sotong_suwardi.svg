@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="ssBg" cx="48%" cy="40%" r="68%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="60%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d1a"/>
+    </radialGradient>
+    <linearGradient id="ssSkin" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#9cb5c9"/>
+      <stop offset="58%" stop-color="#7693ab"/>
+      <stop offset="100%" stop-color="#536e85"/>
+    </linearGradient>
+    <pattern id="batikShirt" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#1e3a8a"/>
+      <circle cx="20" cy="20" r="11" fill="none" stroke="#eab308" stroke-width="2.4"/>
+      <circle cx="20" cy="20" r="4" fill="#2dd4bf"/>
+      <path d="M 0 20 Q 10 10 20 20 Q 30 30 40 20" fill="none" stroke="#f59e0b" stroke-width="1.8" opacity="0.7"/>
+      <circle cx="0" cy="0" r="5" fill="#14b8a6" opacity="0.7"/>
+      <circle cx="40" cy="40" r="5" fill="#14b8a6" opacity="0.7"/>
+    </pattern>
+    <clipPath id="ssShirtClip">
+      <path d="M 134 334 C 174 304 338 304 378 334 L 408 512 L 104 512 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Moody Exhausted Veranda Underwater Backdrop -->
+  <rect width="512" height="512" fill="url(#ssBg)"/>
+  <!-- Traditional Wooden Kampung Lattice Behind -->
+  <g stroke="#475569" stroke-width="4" opacity="0.22">
+    <line x1="0" y1="80" x2="512" y2="80"/>
+    <line x1="0" y1="160" x2="512" y2="160"/>
+    <line x1="0" y1="240" x2="512" y2="240"/>
+    <line x1="80" y1="0" x2="80" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="360"/>
+    <line x1="352" y1="0" x2="352" y2="360"/>
+    <line x1="432" y1="0" x2="432" y2="360"/>
+  </g>
+  <g fill="rgba(148,163,184,0.16)" stroke="#94a3b8" stroke-width="2.5">
+    <circle cx="72" cy="108" r="14"/>
+    <circle cx="440" cy="96" r="18"/>
+    <circle cx="412" cy="144" r="8"/>
+  </g>
+
+  <!-- Back Tentacles Curling Exhaustedly -->
+  <g stroke="#141226" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="#647f96">
+    <path d="M 150 420 C 90 420 56 392 64 352 C 70 326 98 326 98 348 C 96 368 116 384 156 384 Z"/>
+    <path d="M 366 420 C 424 416 456 386 446 348 C 440 326 414 328 414 350 C 414 370 396 382 358 384 Z"/>
+  </g>
+
+  <!-- KEMEJA BATIK MALAYSIA -->
+  <g>
+    <g clip-path="url(#ssShirtClip)">
+      <rect x="100" y="302" width="312" height="212" fill="url(#batikShirt)"/>
+      <path d="M 318 310 L 410 310 L 414 512 L 312 512 Z" fill="#0f172a" opacity="0.35"/>
+    </g>
+    <path d="M 134 334 C 174 304 338 304 378 334 L 408 512 L 104 512 Z" fill="none" stroke="#141226" stroke-width="8" stroke-linejoin="round"/>
+    <!-- Button Placket & Collar -->
+    <rect x="244" y="346" width="24" height="166" fill="#172554" stroke="#141226" stroke-width="5"/>
+    <circle cx="256" cy="382" r="5" fill="#fde047"/>
+    <circle cx="256" cy="426" r="5" fill="#fde047"/>
+    <circle cx="256" cy="470" r="5" fill="#fde047"/>
+    <path d="M 206 314 L 256 356 L 222 368 L 188 330 Z" fill="#1d4ed8" stroke="#141226" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M 306 314 L 256 356 L 290 368 L 324 330 Z" fill="#1d4ed8" stroke="#141226" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+
+  <!-- NECK & BALD DOMED OCTOPUS HEAD -->
+  <g stroke="#141226" stroke-width="7.5" stroke-linejoin="round">
+    <path d="M 228 294 L 284 294 L 280 344 L 232 344 Z" fill="#647f96"/>
+    <!-- Distinct Lean Domed Octopus Head -->
+    <path d="M 256 64
+             C 326 64 358 112 350 170
+             C 346 202 332 232 324 260
+             C 318 286 294 304 256 304
+             C 218 304 194 286 188 260
+             C 180 232 166 202 162 170
+             C 154 112 186 64 256 64 Z"
+          fill="url(#ssSkin)"/>
+    <!-- Head Cel Shadow -->
+    <path d="M 284 72 C 330 84 352 124 346 170 C 342 200 328 230 320 258 C 314 282 296 296 274 300 C 294 282 304 258 310 230 C 318 186 324 120 284 72 Z"
+          fill="#3f576c" opacity="0.38" stroke="none"/>
+    <!-- Smooth Bald Shine -->
+    <ellipse cx="218" cy="108" rx="22" ry="12" transform="rotate(-24 218 108)" fill="#dbeafe" opacity="0.45" stroke="none"/>
+  </g>
+
+  <!-- EXACTLY THREE WISPY BLACK HAIR STRANDS ON CROWN! -->
+  <g fill="none" stroke="#141226" stroke-width="6" stroke-linecap="round">
+    <path d="M 244 68 C 234 40 220 32 208 42"/>
+    <path d="M 256 64 C 258 32 268 20 278 30"/>
+    <path d="M 268 68 C 282 46 298 44 306 56"/>
+  </g>
+
+  <!-- EXHAUSTED DEADPAN FOURTH-WALL FACE -->
+  <g>
+    <!-- Tired Heavy Dark Under-Eye Bags -->
+    <path d="M 190 210 Q 218 224 244 210" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 268 210 Q 294 224 322 210" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Half-Lidded Deadpan Eyes Looking Straight/Side-Eye at Audience! -->
+    <ellipse cx="218" cy="186" rx="26" ry="28" fill="#fef9c3" stroke="#141226" stroke-width="6"/>
+    <ellipse cx="294" cy="186" rx="26" ry="28" fill="#fef9c3" stroke="#141226" stroke-width="6"/>
+    <!-- Unimpressed Side-Eye Pupils -->
+    <circle cx="212" cy="192" r="8.5" fill="#141226"/>
+    <circle cx="288" cy="192" r="8.5" fill="#141226"/>
+    <!-- Flat Exhausted Upper Eyelids -->
+    <path d="M 188 182 L 248 184 L 244 158 C 228 152 202 156 188 182 Z" fill="#7693ab" stroke="#141226" stroke-width="6"/>
+    <path d="M 264 184 L 324 182 C 312 156 286 152 268 158 Z" fill="#7693ab" stroke="#141226" stroke-width="6"/>
+    <!-- Furrowed Weary Brow Line -->
+    <path d="M 186 156 L 246 164 M 266 164 L 326 156" stroke="#141226" stroke-width="6.5" stroke-linecap="round"/>
+
+    <!-- Long Droopy Octopus Nose -->
+    <path d="M 244 202 C 236 226 236 248 256 250 C 276 248 276 226 268 202" fill="#88a4bb" stroke="#141226" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Neat Thin Malaysian Misai Nipis! -->
+    <path d="M 218 258 Q 256 244 294 258 Q 256 256 218 258 Z" fill="#141226"/>
+
+    <!-- Flat Sarkastik Deadpan Frown -->
+    <path d="M 222 276 Q 256 270 290 278" fill="none" stroke="#141226" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Exasperated Tentacle Pinching Temple (Left) -->
+  <g stroke="#141226" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 122 360 C 98 308 106 238 150 198 C 166 184 182 198 172 214 C 142 246 138 296 158 342 Z" fill="#7693ab"/>
+  </g>
+
+  <!-- ICONIC PROP: TRADITIONAL MALAYSIAN WOODEN SERUNAI HELD LAZILY -->
+  <g transform="translate(362,380) rotate(-32)" stroke="#141226" stroke-width="6" stroke-linejoin="round">
+    <!-- Flared Wooden Bell -->
+    <path d="M -14 58 L 14 58 L 32 104 C 14 114 -14 114 -32 104 Z" fill="#92400e"/>
+    <!-- Wooden Body Tube -->
+    <rect x="-11" y="-82" width="22" height="142" rx="6" fill="#b45309"/>
+    <!-- Traditional Gold Brass Rings -->
+    <rect x="-14" y="-64" width="28" height="10" rx="3" fill="#facc15"/>
+    <rect x="-14" y="42" width="28" height="11" rx="3" fill="#facc15"/>
+    <!-- Reed Mouthpiece & Pirouette Disc -->
+    <ellipse cx="0" cy="-84" rx="18" ry="6" fill="#f59e0b"/>
+    <rect x="-5" y="-108" width="10" height="24" rx="3" fill="#fef08a"/>
+    <!-- Finger Holes -->
+    <circle cx="0" cy="-34" r="4" fill="#141226"/>
+    <circle cx="0" cy="-14" r="4" fill="#141226"/>
+    <circle cx="0" cy="6" r="4" fill="#141226"/>
+    <circle cx="0" cy="26" r="4" fill="#141226"/>
+  </g>
+  <!-- Tentacle Lazily Gripping Serunai -->
+  <path d="M 382 406 C 362 396 346 406 346 424 C 346 442 368 446 388 438 Z" fill="#7693ab" stroke="#141226" stroke-width="6.5"/>
+
+  <!-- Comic Sweat Drop of Exhaustion -->
+  <path d="M 368 122 C 368 122 384 146 384 156 C 384 166 377 174 368 174 C 359 174 352 166 352 156 C 352 146 368 122 368 122 Z"
+        fill="#38bdf8" stroke="#141226" stroke-width="5"/>
+  <circle cx="363" cy="154" r="4" fill="#ffffff"/>
+</svg>

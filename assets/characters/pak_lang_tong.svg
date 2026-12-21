@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="plBg" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="56%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#070817"/>
+    </radialGradient>
+    <linearGradient id="plSkin" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#86efac"/>
+      <stop offset="52%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <radialGradient id="lensGlow" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Dramatic Mad-Scientist Underwater Lab Backdrop -->
+  <rect width="512" height="512" fill="url(#plBg)"/>
+  <!-- Villain Dramatic Comic Lightning Rays -->
+  <g fill="#facc15" opacity="0.2">
+    <polygon points="78,0 130,0 96,118 144,118 54,258 84,142 42,142"/>
+    <polygon points="434,0 388,0 416,104 374,104 454,234 426,128 468,128"/>
+  </g>
+  <g fill="rgba(74,222,128,0.16)" stroke="#4ade80" stroke-width="2.5">
+    <circle cx="84" cy="310" r="14"/>
+    <circle cx="436" cy="296" r="18"/>
+    <circle cx="408" cy="340" r="9"/>
+  </g>
+
+  <!-- OVERTURNED TIN BUCKET HE STANDS ON TO LOOK TALL! -->
+  <g stroke="#141226" stroke-width="7" stroke-linejoin="round">
+    <path d="M 164 434 L 348 434 L 372 512 L 140 512 Z" fill="#64748b"/>
+    <path d="M 294 434 L 348 434 L 372 512 L 306 512 Z" fill="#475569" stroke="none"/>
+    <rect x="152" y="424" width="208" height="20" rx="8" fill="#94a3b8"/>
+  </g>
+
+  <!-- DANGLING UNPLUGGED 3-PIN MALAYSIAN PLUG (RUNNING GAG!) -->
+  <g stroke="#141226" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 384 358 C 436 376 462 414 438 446" fill="none" stroke="#1e293b" stroke-width="9"/>
+    <g transform="translate(432,452) rotate(24)">
+      <rect x="-18" y="-14" width="36" height="28" rx="6" fill="#f8fafc"/>
+      <!-- 3 Rectangular UK/Malaysia Plug Pins -->
+      <rect x="-11" y="14" width="7" height="16" rx="1" fill="#facc15" stroke-width="4"/>
+      <rect x="4" y="14" width="7" height="16" rx="1" fill="#facc15" stroke-width="4"/>
+      <rect x="-3.5" y="14" width="7" height="11" rx="1" fill="#cbd5e1" stroke-width="3.5"/>
+    </g>
+  </g>
+
+  <!-- ABSURDLY OVERSIZED SCIENTIST LAB COAT SWALLOWING HIS TINY BODY! -->
+  <g stroke="#141226" stroke-width="7.5" stroke-linejoin="round">
+    <path d="M 186 244 C 154 274 134 360 124 438 L 388 438 C 378 360 358 274 326 244 Z" fill="#f8fafc"/>
+    <path d="M 308 250 L 326 244 C 356 274 374 356 384 434 L 316 434 Z" fill="#cbd5e1" stroke="none"/>
+    <!-- Floppy Oversized Lab Coat Lapels -->
+    <path d="M 190 236 L 256 314 L 194 316 L 166 266 Z" fill="#ffffff"/>
+    <path d="M 322 236 L 256 314 L 318 316 L 346 266 Z" fill="#e2e8f0"/>
+    <!-- Dragging Oversized Sleeve (Left) -->
+    <path d="M 164 278 C 110 302 90 356 106 392 L 154 384 L 178 320 Z" fill="#f1f5f9"/>
+  </g>
+
+  <!-- TINY BRIGHT-GREEN MICROORGANISM HEAD & ANTENNAE -->
+  <g stroke="#141226" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Curly Spiky Microbe Antennae -->
+    <path d="M 222 106 C 204 60 170 42 150 56" fill="none" stroke="#16a34a" stroke-width="11"/>
+    <path d="M 222 106 C 204 60 170 42 150 56" fill="none" stroke="#141226" stroke-width="5"/>
+    <circle cx="150" cy="56" r="10" fill="#86efac"/>
+    <path d="M 290 106 C 308 60 342 42 362 56" fill="none" stroke="#16a34a" stroke-width="11"/>
+    <path d="M 290 106 C 308 60 342 42 362 56" fill="none" stroke="#141226" stroke-width="5"/>
+    <circle cx="362" cy="56" r="10" fill="#86efac"/>
+
+    <!-- Microorganism Capsule Body/Head -->
+    <path d="M 256 88 C 308 88 326 132 322 192 C 318 242 296 276 256 276 C 216 276 194 242 190 192 C 186 132 204 88 256 88 Z" fill="url(#plSkin)"/>
+    <path d="M 284 96 C 316 112 324 148 320 192 C 316 238 298 266 272 272 C 290 250 296 220 296 184 C 296 144 294 114 284 96 Z" fill="#166534" opacity="0.35" stroke="none"/>
+  </g>
+
+  <!-- GIGANTIC ROUND MAGNIFYING-GLASS SPECTACLES (CERMIN MATA PEMBESAR!) -->
+  <g>
+    <!-- Thick Black Frame Bridge & Lenses -->
+    <line x1="246" y1="168" x2="266" y2="168" stroke="#141226" stroke-width="9"/>
+    <circle cx="212" cy="168" r="42" fill="url(#lensGlow)" stroke="#141226" stroke-width="9"/>
+    <circle cx="300" cy="168" r="42" fill="url(#lensGlow)" stroke="#141226" stroke-width="9"/>
+    <!-- Hilariously Magnified Manic Villain Eyes Inside! -->
+    <circle cx="218" cy="170" r="21" fill="#fef08a" stroke="#141226" stroke-width="4.5"/>
+    <circle cx="220" cy="170" r="11" fill="#dc2626"/>
+    <circle cx="220" cy="170" r="5" fill="#141226"/>
+    <circle cx="294" cy="170" r="21" fill="#fef08a" stroke="#141226" stroke-width="4.5"/>
+    <circle cx="292" cy="170" r="11" fill="#dc2626"/>
+    <circle cx="292" cy="170" r="5" fill="#141226"/>
+    <!-- Lens Glass Specular Shine -->
+    <path d="M 184 150 Q 198 134 218 138" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+    <path d="M 272 150 Q 286 134 306 138" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+    <!-- Maniacal Slanted Villain Eyebrows Above Spectacles -->
+    <path d="M 168 122 L 246 142" stroke="#141226" stroke-width="11" stroke-linecap="round"/>
+    <path d="M 344 122 L 266 142" stroke="#141226" stroke-width="11" stroke-linecap="round"/>
+    <!-- Melodramatic Evil Grin -->
+    <path d="M 212 222 C 236 238 276 238 300 222 C 296 254 278 264 256 264 C 234 264 216 254 212 222 Z" fill="#141226"/>
+    <path d="M 222 228 L 290 228 L 284 242 L 228 242 Z" fill="#ffffff"/>
+  </g>
+
+  <!-- GIGANTIC SCI-FI REMOTE CONTROL BIGGER THAN HIS BODY! -->
+  <g transform="translate(340,342) rotate(12)" stroke="#141226" stroke-width="6.5" stroke-linejoin="round">
+    <!-- Extendable Antenna -->
+    <line x1="22" y1="-102" x2="36" y2="-162" stroke="#cbd5e1" stroke-width="7"/>
+    <circle cx="38" cy="-166" r="11" fill="#ef4444"/>
+    <!-- Huge Remote Chassis -->
+    <rect x="-52" y="-102" width="104" height="196" rx="18" fill="#1e293b"/>
+    <rect x="-40" y="-88" width="80" height="44" rx="8" fill="#0f172a"/>
+    <!-- Glowing Radar Screen -->
+    <path d="M -32 -66 L -12 -66 L -4 -80 L 6 -52 L 16 -66 L 32 -66" fill="none" stroke="#4ade80" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Big Red Villain Button -->
+    <circle cx="0" cy="-10" r="24" fill="#ef4444"/>
+    <circle cx="-6" cy="-16" r="6" fill="#fca5a5" stroke="none"/>
+    <!-- Quirky Control Switches -->
+    <rect x="-34" y="28" width="20" height="14" rx="4" fill="#facc15" stroke-width="4"/>
+    <rect x="-10" y="28" width="20" height="14" rx="4" fill="#38bdf8" stroke-width="4"/>
+    <rect x="14" y="28" width="20" height="14" rx="4" fill="#a855f7" stroke-width="4"/>
+    <rect x="-34" y="52" width="68" height="22" rx="6" fill="#475569" stroke-width="4"/>
+  </g>
+  <!-- Tiny Green Hand Reaching Dramatically Over Giant Remote -->
+  <ellipse cx="294" cy="336" rx="22" ry="15" fill="#22c55e" stroke="#141226" stroke-width="6"/>
+</svg>

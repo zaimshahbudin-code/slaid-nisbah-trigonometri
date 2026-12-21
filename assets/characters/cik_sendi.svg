@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="csBg" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="56%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#062c30"/>
+    </radialGradient>
+    <linearGradient id="furGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#d98a54"/>
+      <stop offset="55%" stop-color="#b46331"/>
+      <stop offset="100%" stop-color="#7c3e18"/>
+    </linearGradient>
+    <linearGradient id="silatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#115e59"/>
+      <stop offset="60%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#022c22"/>
+    </linearGradient>
+    <radialGradient id="jarGlass" cx="34%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.48)"/>
+      <stop offset="58%" stop-color="rgba(186,230,253,0.16)"/>
+      <stop offset="100%" stop-color="rgba(56,189,248,0.34)"/>
+    </radialGradient>
+    <pattern id="songketSampin" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#991b1b"/>
+      <polygon points="12,2 22,12 12,22 2,12" fill="none" stroke="#facc15" stroke-width="2.2"/>
+      <circle cx="12" cy="12" r="3" fill="#fde047"/>
+    </pattern>
+  </defs>
+
+  <!-- Underwater Glass-Dome Inventor Lab Backdrop -->
+  <rect width="512" height="512" fill="url(#csBg)"/>
+  <g stroke="#99f6e4" stroke-width="3" fill="none" opacity="0.22">
+    <circle cx="256" cy="256" r="228" stroke-dasharray="14 10"/>
+    <circle cx="96" cy="116" r="38"/>
+    <circle cx="422" cy="128" r="28"/>
+  </g>
+  <g fill="rgba(255,255,255,0.2)" stroke="#ccfbf1" stroke-width="2.5">
+    <circle cx="62" cy="260" r="14"/>
+    <circle cx="446" cy="240" r="16"/>
+    <circle cx="422" cy="282" r="8"/>
+  </g>
+
+  <!-- BIG FLUFFY SQUIRREL TAIL SWOOPING BEHIND! -->
+  <g stroke="#141226" stroke-width="8" stroke-linejoin="round">
+    <path d="M 156 404 C 46 392 22 278 72 214 C 102 176 154 192 152 246 C 150 280 120 296 132 328 C 142 354 166 362 184 374 Z" fill="url(#furGrad)"/>
+    <path d="M 74 268 C 72 238 96 220 116 234" fill="none" stroke="#fde6c4" stroke-width="8" stroke-linecap="round" opacity="0.65"/>
+  </g>
+
+  <!-- BAJU SILAT MELAYU (EMERALD + GOLD TRIM + SONGKET SAMPIN & BENGKUNG!) -->
+  <g stroke="#141226" stroke-width="7.5" stroke-linejoin="round">
+    <!-- Main Silat Top -->
+    <path d="M 164 316 L 114 374 L 154 402 L 166 476 L 346 476 L 358 402 L 398 374 L 348 316 Z" fill="url(#silatGrad)"/>
+    <!-- Crisp Gold Silat Collar & Front Trim -->
+    <path d="M 216 314 L 256 364 L 296 314" fill="none" stroke="#facc15" stroke-width="9" stroke-linecap="round"/>
+    <line x1="256" y1="364" x2="256" y2="438" stroke="#facc15" stroke-width="7"/>
+    <!-- Traditional Songket Sampin & Golden Bengkung Waist Sash -->
+    <path d="M 162 434 L 350 434 L 366 512 L 146 512 Z" fill="url(#songketSampin)"/>
+    <rect x="158" y="424" width="196" height="24" rx="8" fill="#facc15"/>
+    <circle cx="256" cy="436" r="13" fill="#f59e0b"/>
+  </g>
+
+  <!-- SQUIRREL HEAD INSIDE BALANG KUIH RAYA HELMET -->
+  <g>
+    <!-- Pointy Tropical Squirrel Ears -->
+    <path d="M 184 164 C 166 122 192 104 218 134 Z" fill="url(#furGrad)" stroke="#141226" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M 328 164 C 346 122 320 104 294 134 Z" fill="url(#furGrad)" stroke="#141226" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M 188 154 C 180 132 194 124 208 140 Z" fill="#fda4af"/>
+    <path d="M 324 154 C 332 132 318 124 304 140 Z" fill="#fda4af"/>
+
+    <!-- Squirrel Head Shape with Fluffy Cheeks -->
+    <path d="M 256 128
+             C 308 128 338 164 336 212
+             C 346 238 330 278 294 286
+             C 272 292 240 292 218 286
+             C 182 278 166 238 176 212
+             C 174 164 204 128 256 128 Z"
+          fill="url(#furGrad)" stroke="#141226" stroke-width="7.5" stroke-linejoin="round"/>
+    <!-- Cream Muzzle & Lower Cheeks -->
+    <path d="M 188 232 C 204 206 308 206 324 232 C 330 264 300 286 256 286 C 212 286 182 264 188 232 Z" fill="#fde6c4"/>
+
+    <!-- Sharp Confident Smart Eyes -->
+    <path d="M 196 178 Q 218 166 240 176" fill="none" stroke="#141226" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 272 176 Q 294 166 316 178" fill="none" stroke="#141226" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="220" cy="204" rx="22" ry="24" fill="#ffffff" stroke="#141226" stroke-width="5.5"/>
+    <ellipse cx="292" cy="204" rx="22" ry="24" fill="#ffffff" stroke="#141226" stroke-width="5.5"/>
+    <circle cx="224" cy="204" r="11" fill="#0f766e"/>
+    <circle cx="224" cy="204" r="6" fill="#141226"/>
+    <circle cx="288" cy="204" r="11" fill="#0f766e"/>
+    <circle cx="288" cy="204" r="6" fill="#141226"/>
+    <circle cx="218" cy="197" r="4.5" fill="#ffffff"/>
+    <circle cx="282" cy="197" r="4.5" fill="#ffffff"/>
+
+    <!-- Cute Button Nose + Smart Confident Grin with Buck Tooth -->
+    <ellipse cx="256" cy="230" rx="11" ry="8" fill="#451a03"/>
+    <path d="M 224 248 Q 256 274 288 248" fill="none" stroke="#141226" stroke-width="6" stroke-linecap="round"/>
+    <rect x="248" y="254" width="16" height="14" rx="3" fill="#ffffff" stroke="#141226" stroke-width="4"/>
+  </g>
+
+  <!-- ICONIC PROP: TRANSPARENT BALANG KUIH RAYA HELMET WITH RED SCREW-ON LID! -->
+  <g>
+    <!-- Clear Cookie-Jar Cylinder/Dome Body -->
+    <path d="M 148 118
+             C 148 92 170 84 256 84
+             C 342 84 364 92 364 118
+             L 368 274
+             C 368 302 336 316 256 316
+             C 176 316 144 302 144 274 Z"
+          fill="url(#jarGlass)" stroke="#141226" stroke-width="7"/>
+    <!-- Cookie-Jar Subtle Horizontal Ridges -->
+    <path d="M 152 152 Q 256 164 360 152" fill="none" stroke="#ffffff" stroke-width="3.5" opacity="0.45"/>
+    <path d="M 148 258 Q 256 270 364 258" fill="none" stroke="#ffffff" stroke-width="3.5" opacity="0.4"/>
+    <!-- Glossy Glass Reflection Arc -->
+    <path d="M 166 132 L 166 246" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.58"/>
+    <path d="M 184 132 L 184 176" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- BRIGHT RED SCREW-ON BALANG KUIH RAYA LID ON TOP! -->
+    <path d="M 176 86 L 184 52 C 188 42 324 42 328 52 L 336 86 Z" fill="#dc2626" stroke="#141226" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M 196 54 L 196 82 M 224 52 L 224 82 M 256 52 L 256 82 M 288 52 L 288 82 M 316 54 L 316 82" stroke="#991b1b" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Red Lid Top Rim Highlight -->
+    <path d="M 192 50 L 320 50" stroke="#fca5a5" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- Brass Diving Collar Ring Connecting Balang to Baju Silat -->
+    <rect x="164" y="298" width="184" height="26" rx="12" fill="#f59e0b" stroke="#141226" stroke-width="7"/>
+    <circle cx="192" cy="311" r="4.5" fill="#78350f"/>
+    <circle cx="256" cy="311" r="4.5" fill="#78350f"/>
+    <circle cx="320" cy="311" r="4.5" fill="#78350f"/>
+  </g>
+
+  <!-- OVERKILL HIGH-TECH GLOWING LASER PROTRACTOR GADGET IN RIGHT HAND! -->
+  <g transform="translate(402,356) rotate(-18)">
+    <!-- Cyan Laser Angle Beam -->
+    <polygon points="0,0 -78,-94 24,-108" fill="#38bdf8" opacity="0.26"/>
+    <line x1="0" y1="0" x2="-74" y2="-90" stroke="#67e8f9" stroke-width="4" stroke-dasharray="7 5"/>
+    <line x1="0" y1="0" x2="22" y2="-104" stroke="#67e8f9" stroke-width="4" stroke-dasharray="7 5"/>
+    <!-- Glowing Brass Sci-Fi Protractor -->
+    <path d="M -52 14 A 52 52 0 0 1 52 14 Z" fill="#fef08a" stroke="#141226" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M -26 14 A 26 26 0 0 1 26 14 Z" fill="#0f766e" stroke="#141226" stroke-width="4.5"/>
+    <circle cx="0" cy="10" r="8" fill="#38bdf8" stroke="#141226" stroke-width="4"/>
+  </g>
+</svg>

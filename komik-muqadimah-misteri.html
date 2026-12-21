@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Komik Muqadimah Kampung Bikin Hal: Malam Kehilangan Resipi Rahsia Warung K. Tam</title>
+  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="./assets/css/kbh-comedy.css" />
+  <style>
+    :root {
+      --stage-bg: #070b1a;
+      --navy: #131b3a;
+      --yellow: #facc15;
+      --yellow-bright: #fde047;
+      --red: #dc2626;
+      --teal: #0d9488;
+      --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--stage-bg);
+      font-family: var(--font-body);
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+    }
+    .viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg); }
+    .stage {
+      position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      transform-origin: 0 0; overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(250, 204, 21, 0.14) 0%, transparent 56%),
+        radial-gradient(circle at 12% 88%, rgba(20, 184, 166, 0.18) 0%, transparent 45%),
+        radial-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2px),
+        linear-gradient(155deg, #090e24 0%, #131b3a 55%, #0c1932 100%);
+      background-size: 100% 100%, 100% 100%, 24px 24px, 100% 100%;
+    }
+    .stage::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 12px; z-index: 10;
+      background: linear-gradient(90deg, #facc15 0% 22%, #14b8a6 22% 50%, #f97316 50% 76%, #6366f1 76% 100%);
+    }
+    .comic-shell {
+      position: relative; z-index: 2; width: 100%; height: 100%;
+      padding: 26px 46px 26px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .comic-hud {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      background: rgba(15, 23, 52, 0.92); border: 4px solid #070b1a; border-radius: 20px;
+      padding: 10px 20px; box-shadow: 0 7px 0 #070b1a; position: relative; overflow: hidden; flex-shrink: 0;
+    }
+    .comic-hud::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+      background: repeating-linear-gradient(-45deg, #facc15, #facc15 16px, #131b3a 16px, #131b3a 32px);
+    }
+    .comic-brand { display: flex; align-items: center; gap: 14px; margin-top: 3px; }
+    .comic-ep-pill {
+      font-family: var(--font-mono); font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      background: #dc2626; color: #fef08a; border: 3px solid #070b1a; padding: 5px 13px; border-radius: 10px;
+      box-shadow: 3px 3px 0 #070b1a; transform: rotate(-2deg); white-space: nowrap;
+    }
+    .comic-head-title { font-family: var(--font-display); font-size: 26px; font-weight: 800; color: #fff; line-height: 1.05; }
+    .comic-head-title span { color: #fde047; }
+    .comic-controls { display: flex; align-items: center; gap: 8px; margin-top: 3px; }
+    .comic-ctrl-btn {
+      appearance: none; display: inline-flex; align-items: center; gap: 7px;
+      font-family: var(--font-display); font-size: 15px; font-weight: 800; color: #fff;
+      background: #1e2959; border: 3px solid #070b1a; border-radius: 12px; padding: 8px 13px;
+      cursor: pointer; box-shadow: 0 4px 0 #070b1a; transition: transform 110ms ease, background 140ms ease; white-space: nowrap;
+      text-decoration: none;
+    }
+    .comic-ctrl-btn:hover { background: #2c3b7c; transform: translateY(-2px); }
+    .comic-ctrl-btn.is-on { background: #facc15 !important; color: #131b3a !important; }
+    .comic-ctrl-btn.is-sfx-playing { box-shadow: 0 4px 0 #070b1a, 0 0 0 4px rgba(250, 204, 21, 0.55); animation: sfxBtnPulse 620ms ease-in-out infinite; }
+    .comic-ctrl-btn.is-replay { background: #312e81; color: #fef08a; }
+    .comic-ctrl-btn.is-replay:hover { background: #4338ca; }
+    .comic-ctrl-btn.is-play { background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%); color: #fff; }
+    .comic-ctrl-btn.is-play.is-on { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%) !important; color: #fff !important; }
+    @keyframes sfxBtnPulse {
+      0%, 100% { box-shadow: 0 4px 0 #070b1a, 0 0 0 3px rgba(250, 204, 21, 0.45); }
+      50% { box-shadow: 0 4px 0 #070b1a, 0 0 0 8px rgba(250, 204, 21, 0.12); }
+    }
+
+    .comic-stage-wrap { flex: 1; min-height: 0; position: relative; display: flex; }
+    .comic-cinema {
+      position: relative; flex: 1; border: 6px solid #070b1a; border-radius: 26px; background: #070b1a;
+      box-shadow: 12px 12px 0 rgba(7, 11, 26, 0.85), 0 0 0 3px rgba(250, 204, 21, 0.25); overflow: hidden; cursor: pointer;
+    }
+    .comic-shell.is-grid-mode .comic-cinema { display: none; }
+    .c-frame { position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; overflow: hidden; }
+    .c-frame.is-active { opacity: 1; visibility: visible; pointer-events: auto; z-index: 3; }
+    .c-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: center center; }
+
+    .c-frame.fx-zoom.is-active { animation: comicFadeIn 420ms ease both; }
+    .c-frame.fx-zoom.is-active .c-art { animation: comicKenBurns 9s ease-out forwards; }
+    .c-frame.fx-wipe.is-active { animation: comicDiagWipe 620ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .c-frame.fx-wipe.is-active .c-art { animation: comicPanRight 9s ease-out forwards; }
+    .c-frame.fx-flash.is-active { animation: comicPunchIn 460ms cubic-bezier(0.18, 0.9, 0.32, 1.12) both; }
+    .c-frame.fx-flash.is-active::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 9;
+      background: radial-gradient(circle at 60% 45%, #fef08a 0%, #ffffff 42%, transparent 80%);
+      animation: comicFlashOut 580ms ease-out forwards;
+    }
+    .c-frame.fx-flash.is-active .c-art { animation: comicKenBurns 8s ease-out forwards; }
+    .c-frame.fx-shake.is-active { animation: comicShake 560ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+    .c-frame.fx-shake.is-active .c-siren-vignette { animation: sirenPulse 1.1s ease-in-out infinite; }
+    .c-siren-vignette { position: absolute; inset: 0; pointer-events: none; z-index: 2; box-shadow: inset 0 0 130px rgba(220, 38, 38, 0.65); opacity: 0; }
+    .c-frame.fx-cctv.is-active { animation: comicFadeIn 320ms ease both; }
+    .c-frame.fx-hook.is-active { animation: comicPunchIn 480ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    .c-halftone {
+      position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      background: radial-gradient(circle at 50% 45%, transparent 56%, rgba(7, 11, 26, 0.52) 100%),
+                  radial-gradient(rgba(7, 11, 26, 0.18) 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 14px 14px;
+    }
+    .c-narr {
+      position: absolute; top: 28px; left: 30px; z-index: 6; background: #fef08a; color: #131b3a;
+      border: 4px solid #070b1a; border-radius: 10px; padding: 10px 22px;
+      font-family: var(--font-mono); font-size: 18px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      box-shadow: 7px 7px 0 #070b1a; opacity: 0; transform: translateX(-28px) rotate(-1deg);
+    }
+    .c-frame.is-active .c-narr { animation: comicPopIn 420ms cubic-bezier(0.22, 1, 0.36, 1) 140ms forwards; }
+    .c-narr.is-red { background: #dc2626; color: #fef08a; }
+    .c-sfx-burst {
+      position: absolute; top: 28px; right: 38px; z-index: 7; font-family: var(--font-display);
+      font-size: 46px; font-weight: 900; color: #fef08a; background: #dc2626; border: 5px solid #070b1a;
+      padding: 12px 30px; border-radius: 22px; box-shadow: 9px 9px 0 #070b1a; text-shadow: 3px 3px 0 #070b1a;
+      transform: scale(0.35) rotate(-8deg); opacity: 0;
+    }
+    .c-sfx-burst.is-teal { background: #0d9488; color: #fef08a; font-size: 38px; transform: scale(0.35) rotate(4deg); }
+    .c-sfx-burst.is-gold { background: linear-gradient(135deg, #facc15 0%, #f97316 100%); color: #131b3a; text-shadow: 2px 2px 0 rgba(255,255,255,0.7); font-size: 48px; }
+    .c-frame.is-active .c-sfx-burst {
+      animation: comicBurstPop 520ms cubic-bezier(0.17, 1.35, 0.38, 1) 260ms forwards;
+      cursor: pointer; user-select: none; transition: filter 140ms ease, box-shadow 140ms ease;
+    }
+    .c-frame.is-active .c-sfx-burst:hover { filter: brightness(1.08); box-shadow: 11px 11px 0 #070b1a, 0 0 0 4px rgba(254, 240, 138, 0.5); }
+
+    .c-caption {
+      position: absolute; bottom: 28px; left: 32px; max-width: 980px; z-index: 6;
+      background: rgba(255, 253, 240, 0.97); color: #131b3a; border: 4.5px solid #070b1a; border-left: 14px solid #facc15;
+      border-radius: 16px; padding: 18px 26px; font-family: var(--font-display); font-size: 28px; font-weight: 800; line-height: 1.28;
+      box-shadow: 9px 9px 0 #070b1a; opacity: 0; transform: translateY(26px);
+    }
+    .c-frame.is-active .c-caption { animation: comicSlideUp 450ms cubic-bezier(0.22, 1, 0.36, 1) 360ms forwards; }
+    .c-caption span.hl-red { color: #dc2626; }
+    .c-caption span.hl-teal { color: #0f766e; }
+
+    .c-speech {
+      position: absolute; bottom: 28px; right: 36px; max-width: 820px; z-index: 7; background: #fff; color: #131b3a;
+      border: 5px solid #070b1a; border-radius: 32px; padding: 20px 30px; font-family: var(--font-display);
+      font-size: 30px; font-weight: 800; line-height: 1.22; box-shadow: 10px 10px 0 #070b1a; opacity: 0; transform: scale(0.75) translateY(20px);
+    }
+    .c-speech.is-whisper { background: #0f172a; color: #e2e8f0; border: 4.5px dashed #5eead4; font-style: italic; font-size: 27px; }
+    .c-speech.is-scream { left: 36px; right: auto; max-width: 980px; background: #fffbeb; font-size: 31px; }
+    .c-speech.is-scream::before {
+      content: ''; position: absolute; top: -26px; left: 240px;
+      border-width: 0 22px 26px 8px; border-style: solid; border-color: transparent transparent #070b1a transparent;
+    }
+    .c-speech.is-scream::after {
+      content: ''; position: absolute; top: -18px; left: 245px;
+      border-width: 0 16px 20px 6px; border-style: solid; border-color: transparent transparent #fffbeb transparent;
+    }
+    .c-frame.is-active .c-speech { animation: comicBubblePop 480ms cubic-bezier(0.18, 1.32, 0.36, 1) 340ms forwards; }
+
+    .c-bubbles-layer { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+    .c-bub {
+      position: absolute; bottom: -40px; border-radius: 50%; border: 3px solid rgba(186,230,253,0.6);
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.55), rgba(56,189,248,0.08));
+      animation: bubbleRise 6.5s linear infinite;
+    }
+
+    .cctv-scene {
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 6px),
+                  radial-gradient(circle at 50% 30%, #15254d 0%, #070d20 100%);
+      padding: 26px 34px 24px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .cctv-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(7,11,26,0.88); border: 3.5px solid #334155; border-radius: 14px;
+      padding: 10px 20px; font-family: var(--font-mono); font-size: 17px; font-weight: 800; color: #cbd5e1;
+    }
+    .cctv-rec { display: inline-flex; align-items: center; gap: 10px; color: #fecaca; }
+    .cctv-dot { width: 14px; height: 14px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 12px #ef4444; animation: recBlink 1s steps(2, start) infinite; }
+    .cctv-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .cctv-card {
+      position: relative; border: 5px solid #070b1a; border-radius: 20px; overflow: hidden; background: #0f172a;
+      box-shadow: 8px 8px 0 #070b1a; display: flex; flex-direction: column; opacity: 0; transform: scale(0.84) translateY(24px);
+    }
+    .c-frame.is-active .cctv-card { animation: comicCardSnap 460ms cubic-bezier(0.2, 1.28, 0.36, 1) var(--cd, 80ms) forwards; }
+    .cctv-pic { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+    .cctv-pic img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; }
+    .cctv-cam-tag {
+      position: absolute; top: 12px; left: 12px; font-family: var(--font-mono); font-size: 13px; font-weight: 800;
+      background: rgba(7,11,26,0.85); color: #5eead4; border: 2px solid #5eead4; padding: 3px 9px; border-radius: 7px;
+    }
+    .cctv-q-stamp {
+      position: absolute; top: 10px; right: 12px; width: 44px; height: 44px; border-radius: 50%;
+      background: #facc15; color: #131b3a; border: 3.5px solid #070b1a; font-family: var(--font-display);
+      font-size: 26px; font-weight: 900; display: grid; place-items: center; box-shadow: 3px 3px 0 #070b1a; transform: rotate(8deg);
+    }
+    .cctv-meta { background: #fefce8; color: #131b3a; border-top: 4px solid #070b1a; padding: 12px 16px; text-align: center; }
+    .cctv-name { font-family: var(--font-display); font-size: 28px; font-weight: 800; line-height: 1.05; }
+    .cctv-role { font-size: 16px; font-weight: 700; color: #475569; margin-top: 2px; }
+    .cctv-foot-narr {
+      background: #fef08a; color: #131b3a; border: 4px solid #070b1a; border-radius: 15px; padding: 14px 24px;
+      font-family: var(--font-display); font-size: 25px; font-weight: 800; text-align: center; box-shadow: 7px 7px 0 #070b1a;
+    }
+    .cctv-foot-narr span { color: #dc2626; }
+
+    .hook-scene {
+      position: absolute; inset: 0;
+      background: repeating-conic-gradient(from 0deg at 30% 50%, rgba(250,204,21,0.14) 0deg 12deg, transparent 12deg 24deg),
+                  radial-gradient(circle at 30% 50%, #1d4ed8 0%, #0f172a 76%);
+      padding: 36px 54px; display: grid; grid-template-columns: 560px 1fr; gap: 48px; align-items: center;
+    }
+    .hook-portrait-frame {
+      position: relative; border: 7px solid #070b1a; border-radius: 30px; background: #facc15; padding: 12px;
+      box-shadow: 14px 14px 0 #070b1a; transform: rotate(-2.5deg);
+    }
+    .hook-portrait-frame img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 20px; border: 4px solid #070b1a; display: block; }
+    .hook-det-tag {
+      position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%) rotate(2deg);
+      background: #dc2626; color: #fef08a; border: 4px solid #070b1a; border-radius: 999px;
+      padding: 7px 24px; font-family: var(--font-mono); font-size: 16px; font-weight: 800; white-space: nowrap; box-shadow: 5px 5px 0 #070b1a;
+    }
+    .hook-copy { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+    .hook-kicker {
+      font-family: var(--font-mono); font-size: 17px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      background: #facc15; color: #131b3a; border: 3.5px solid #070b1a; padding: 7px 18px; border-radius: 999px; box-shadow: 5px 5px 0 #070b1a;
+    }
+    .hook-title { font-family: var(--font-display); font-size: 64px; font-weight: 900; line-height: 1.03; color: #fff; text-shadow: 6px 6px 0 #070b1a; }
+    .hook-title span { color: #fde047; }
+    .hook-bubble {
+      background: #fff; color: #131b3a; border: 5px solid #070b1a; border-radius: 24px; padding: 22px 28px;
+      font-family: var(--font-display); font-size: 27px; font-weight: 700; line-height: 1.34; box-shadow: 10px 10px 0 #070b1a;
+    }
+    .hook-bubble strong { color: #dc2626; }
+    .hook-actions { display: flex; align-items: center; gap: 16px; margin-top: 6px; }
+    .hook-cta-primary {
+      appearance: none; text-decoration: none; display: inline-flex; align-items: center;
+      font-family: var(--font-display); font-size: 26px; font-weight: 800;
+      background: linear-gradient(135deg, #facc15 0%, #f97316 100%); color: #131b3a;
+      border: 4.5px solid #070b1a; border-radius: 18px; padding: 16px 32px; cursor: pointer;
+      box-shadow: 8px 8px 0 #070b1a; transition: transform 120ms ease;
+    }
+    .hook-cta-primary:hover { transform: translateY(-3px) scale(1.02); }
+    .hook-cta-secondary {
+      appearance: none; font-family: var(--font-display); font-size: 21px; font-weight: 800;
+      background: #1e2959; color: #fff; border: 4px solid #070b1a; border-radius: 18px;
+      padding: 16px 24px; cursor: pointer; box-shadow: 7px 7px 0 #070b1a;
+    }
+
+    .comic-grid-view {
+      display: none; flex: 1; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr);
+      gap: 16px; background: #fefce8; border: 6px solid #070b1a; border-radius: 24px; padding: 16px;
+      box-shadow: 12px 12px 0 rgba(7,11,26,0.85); min-height: 0;
+    }
+    .comic-shell.is-grid-mode .comic-grid-view { display: grid; }
+    .cg-panel {
+      position: relative; border: 4.5px solid #070b1a; border-radius: 16px; overflow: hidden;
+      background: #0f172a; box-shadow: 5px 5px 0 #070b1a; cursor: pointer; transition: transform 180ms ease;
+    }
+    .cg-panel:hover { transform: translateY(-3px); }
+    .cg-panel.is-locked img, .cg-panel.is-locked .cg-mini-cctv, .cg-panel.is-locked .cg-mini-cap { opacity: 0.08; filter: blur(8px) grayscale(1); }
+    .cg-panel.is-current { box-shadow: 0 0 0 5px #facc15, 7px 7px 0 #070b1a; }
+    .cg-panel img.cg-bg { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cg-lock-veil {
+      position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      background: radial-gradient(rgba(255,255,255,0.06) 2px, transparent 2px), rgba(11,17,40,0.9); background-size: 16px 16px, 100% 100%;
+      color: #fde047; font-family: var(--font-display); font-size: 24px; font-weight: 800; z-index: 5;
+    }
+    .cg-panel.is-locked .cg-lock-veil { display: flex; }
+    .cg-num {
+      position: absolute; top: 10px; left: 10px; z-index: 4; background: #facc15; color: #131b3a;
+      border: 3px solid #070b1a; border-radius: 8px; padding: 2px 10px; font-family: var(--font-mono); font-size: 13px; font-weight: 800;
+    }
+    .cg-mini-sfx {
+      position: absolute; top: 10px; right: 10px; z-index: 4; background: #dc2626; color: #fef08a;
+      border: 3px solid #070b1a; border-radius: 9px; padding: 3px 10px; font-family: var(--font-display); font-size: 16px; font-weight: 900; transform: rotate(-5deg);
+    }
+    .cg-mini-cap {
+      position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 4; background: rgba(255,253,240,0.95);
+      color: #131b3a; border: 3px solid #070b1a; border-radius: 10px; padding: 7px 11px;
+      font-family: var(--font-display); font-size: 15.5px; font-weight: 800; line-height: 1.24;
+    }
+    .cg-mini-cctv { width: 100%; height: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: #070b1a; padding: 4px; }
+    .cg-mini-cctv img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; border-radius: 6px; }
+
+    .comic-strip-bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; flex-shrink: 0; }
+    .cs-pill {
+      appearance: none; display: flex; align-items: center; gap: 9px; background: rgba(15,23,52,0.9); color: #94a3b8;
+      border: 3px solid #070b1a; border-radius: 14px; padding: 9px 14px; font-family: var(--font-display);
+      font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #070b1a; transition: transform 120ms ease; text-align: left;
+    }
+    .cs-pill:hover { background: #1e2959; color: #fff; transform: translateY(-2px); }
+    .cs-pill.is-seen { background: #1e2959; color: #e2e8f0; }
+    .cs-pill.is-active { background: #facc15; color: #131b3a; transform: translateY(-2px); }
+    .cs-badge {
+      width: 28px; height: 28px; border-radius: 8px; background: #070b1a; color: #fde047;
+      font-family: var(--font-mono); font-size: 14px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .cs-pill.is-active .cs-badge { background: #dc2626; color: #fff; }
+
+    @keyframes comicFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes comicDiagWipe { from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); opacity: 0.4; } to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; } }
+    @keyframes comicPunchIn { 0% { opacity: 0; transform: scale(1.12); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes comicFlashOut { 0% { opacity: 0.92; } 100% { opacity: 0; } }
+    @keyframes comicShake {
+      0% { transform: translate(0,0) scale(1.04); }
+      14% { transform: translate(-14px,-8px) rotate(-0.9deg) scale(1.04); }
+      28% { transform: translate(14px,7px) rotate(0.9deg) scale(1.04); }
+      42% { transform: translate(-11px,6px) rotate(-0.6deg) scale(1.03); }
+      58% { transform: translate(9px,-5px) rotate(0.5deg) scale(1.02); }
+      75% { transform: translate(-5px,3px) scale(1.01); }
+      100% { transform: translate(0,0) scale(1); }
+    }
+    @keyframes sirenPulse { 0%, 100% { opacity: 0.28; } 50% { opacity: 0.95; } }
+    @keyframes comicKenBurns { from { transform: scale(1); } to { transform: scale(1.07); } }
+    @keyframes comicPanRight { from { transform: scale(1.06) translateX(-18px); } to { transform: scale(1.02) translateX(12px); } }
+    @keyframes comicPopIn { to { opacity: 1; transform: translateX(0) rotate(-1deg); } }
+    @keyframes comicSlideUp { to { opacity: 1; transform: translateY(0); } }
+    @keyframes comicBubblePop { to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes comicBurstPop { to { opacity: 1; transform: scale(1) rotate(-5deg); } }
+    @keyframes comicCardSnap { to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes recBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.15; } }
+    @keyframes bubbleRise {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      15% { opacity: 0.75; } 85% { opacity: 0.65; }
+      100% { transform: translateY(-920px) translateX(26px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <main class="stage" id="stage">
+      <div class="comic-shell" id="comicShell">
+        <header class="comic-hud">
+          <div class="comic-brand">
+            <span class="comic-ep-pill">EPISOD KHAS &middot; KAMPUNG BIKIN HAL</span>
+            <h1 class="comic-head-title">Malam Kehilangan <span>Resipi Rahsia Warung K. Tam!</span></h1>
+          </div>
+          <div class="comic-controls">
+            <button type="button" class="comic-ctrl-btn" id="prevBtn">&larr;</button>
+            <button type="button" class="comic-ctrl-btn" id="nextBtn">Seterusnya &rarr;</button>
+            <button type="button" class="comic-ctrl-btn" id="comicIntroBtn" title="Tayangkan Pengenalan Superhero Watak (Kekunci I)"><span>Kenali Watak</span></button>
+            <button type="button" class="comic-ctrl-btn" id="comicModeBtn"><span id="comicModeLabel">Mod 6 Panel</span></button>
+            <button type="button" class="comic-ctrl-btn is-play" id="comicAutoBtn"><span id="comicAutoLabel">Auto-Main</span></button>
+            <button type="button" class="comic-ctrl-btn is-replay" id="comicReplaySfxBtn" title="Ulang Kesan Bunyi Panel Semasa (Kekunci R)"><span>Ulang Bunyi</span></button>
+            <button type="button" class="comic-ctrl-btn is-on" id="comicSfxBtn" title="Hidupkan / Senyapkan Kesan Bunyi (Kekunci M)"><span id="comicSfxLabel">Bunyi: ON</span></button>
+            <button type="button" class="comic-ctrl-btn" id="fsBtn">Skrin Penuh</button>
+          </div>
+        </header>
+
+        <div class="comic-strip-bar" id="comicStripBar">
+          <button type="button" class="cs-pill is-active is-seen" data-cpick="1"><span class="cs-badge">1</span> 11:58 Malam</button>
+          <button type="button" class="cs-pill" data-cpick="2"><span class="cs-badge">2</span> Tangga Misteri</button>
+          <button type="button" class="cs-pill" data-cpick="3"><span class="cs-badge">3</span> Resipi Dicuri!</button>
+          <button type="button" class="cs-pill" data-cpick="4"><span class="cs-badge">4</span> Gempar Pagi!</button>
+          <button type="button" class="cs-pill" data-cpick="5"><span class="cs-badge">5</span> CCTV 4 Suspek</button>
+          <button type="button" class="cs-pill" data-cpick="6"><span class="cs-badge">6</span> Misi Bermula!</button>
+        </div>
+
+        <div class="comic-stage-wrap">
+          <div class="comic-cinema" id="comicCinema">
+            <article class="c-frame fx-zoom is-active" data-cpanel="1">
+              <img class="c-art" src="assets/comic/01_krusty_night.jpg" alt="Warung K. Tam di Kampung Bikin Hal pada tengah malam" />
+              <div class="c-halftone"></div>
+              <div class="c-bubbles-layer" aria-hidden="true">
+                <span class="c-bub" style="left:14%; width:22px; height:22px; animation-delay:0s;"></span>
+                <span class="c-bub" style="left:28%; width:14px; height:14px; animation-delay:1.8s;"></span>
+                <span class="c-bub" style="left:72%; width:26px; height:26px; animation-delay:0.9s;"></span>
+                <span class="c-bub" style="left:84%; width:16px; height:16px; animation-delay:2.6s;"></span>
+              </div>
+              <div class="c-narr">PANEL 1 &middot; KAMPUNG BIKIN HAL &middot; 11:58 MALAM</div>
+              <div class="c-caption">
+                <span class="hl-teal">Warung K. Tam</span> sudah ditutup rapat. Semua penduduk Kampung Bikin Hal lena tidur... peliknya, satu lampu pejabat di atas masih menyala!
+              </div>
+            </article>
+
+            <article class="c-frame fx-wipe" data-cpanel="2">
+              <img class="c-art" src="assets/comic/02_shadow_ladder.jpg" alt="Bayang misteri menyandarkan tangga di belakang Warung K. Tam" />
+              <div class="c-halftone"></div>
+              <div class="c-narr">PANEL 2 &middot; 12:03 TENGAH MALAM &middot; BELAKANG WARUNG K. TAM</div>
+              <div class="c-sfx-burst is-teal" role="button" tabindex="0" title="Klik untuk ulang kesan bunyi panel ini">SRRRK! TAP... TAP...</div>
+              <div class="c-speech is-whisper">
+                &ldquo;Heh... tiada siapa nampak. Sandarkan tangga kayu kampung elok-elok, panjat terus ke tingkap pejabat Tauke K. Tam...&rdquo;
+              </div>
+            </article>
+
+            <article class="c-frame fx-flash" data-cpanel="3">
+              <img class="c-art" src="assets/comic/03_vault_heist.jpg" alt="Tangan misteri mencuri botol Resipi Rahsia Warung K. Tam daripada peti besi" />
+              <div class="c-halftone"></div>
+              <div class="c-narr is-red">PANEL 3 &middot; 12:07 TENGAH MALAM &middot; PETI BESI TAUKE K. TAM</div>
+              <div class="c-sfx-burst is-gold" role="button" tabindex="0" title="Klik untuk ulang kesan bunyi panel ini">KLIK!! ZAAAP!!</div>
+              <div class="c-caption">
+                Dalam sekelip mata... <span class="hl-red">Botol Resipi Rahsia Burger Ketam Rangup lesap!</span> Hanya cebisan kod sudut misteri &amp; lopak buih teh tarik pelik tertinggal di lantai...
+              </div>
+            </article>
+
+            <article class="c-frame fx-shake" data-cpanel="4">
+              <img class="c-art" src="assets/comic/04_spongebob_panic.jpg" alt="Span Bob Seluar Pelikat terkejut melihat peti besi kosong" />
+              <div class="c-siren-vignette"></div>
+              <div class="c-halftone"></div>
+              <div class="c-narr is-red">PANEL 4 &middot; 07:30 PAGI &middot; GEMPAR DI WARUNG K. TAM!</div>
+              <div class="c-sfx-burst" role="button" tabindex="0" title="Klik untuk ulang kesan bunyi terkejut!">TIDAAAK!!</div>
+              <div class="c-speech is-scream">
+                <strong>SPAN BOB:</strong> &ldquo;RESIPI RAHSIA WARUNG K. TAM DAH HILANG?! PETI BESI KOSONG!! HABISLAH KENA MARAH TAUKE K. TAM &mdash; LAMPU PEJABAT PUN MASIH BUKA!!&rdquo;
+              </div>
+            </article>
+
+            <article class="c-frame fx-cctv" data-cpanel="5">
+              <div class="cctv-scene">
+                <div class="cctv-topbar">
+                  <span class="cctv-rec"><span class="cctv-dot"></span> REC &middot; RAKAMAN CCTV KAMPUNG BIKIN HAL</span>
+                  <span>CAM-04 &middot; BELAKANG WARUNG K. TAM &middot; 12:01&ndash;12:12 AM</span>
+                  <span style="color:#fde047;">4 WAJAH DIKESAN!</span>
+                </div>
+                <div class="cctv-grid">
+                  <div class="cctv-card" style="--cd:80ms;">
+                    <div class="cctv-pic">
+                      <img src="assets/characters/pak_lang_tong.jpg" alt="Pak Lang Tong" />
+                      <span class="cctv-cam-tag">CAM #01</span><span class="cctv-q-stamp">?</span>
+                    </div>
+                    <div class="cctv-meta"><div class="cctv-name">Pak Lang Tong</div><div class="cctv-role">Saintis Baldi Hanyir</div></div>
+                  </div>
+                  <div class="cctv-card" style="--cd:220ms;">
+                    <div class="cctv-pic">
+                      <img src="assets/characters/pak_tarik.jpg" alt="Pak Tarik" />
+                      <span class="cctv-cam-tag">CAM #02</span><span class="cctv-q-stamp">?</span>
+                    </div>
+                    <div class="cctv-meta"><div class="cctv-name">Pak Tarik</div><div class="cctv-role">Juara Teh Tarik 40m</div></div>
+                  </div>
+                  <div class="cctv-card" style="--cd:360ms;">
+                    <div class="cctv-pic">
+                      <img src="assets/characters/sotong_suwardi.jpg" alt="Sotong Suwardi" />
+                      <span class="cctv-cam-tag">CAM #03</span><span class="cctv-q-stamp">?</span>
+                    </div>
+                    <div class="cctv-meta"><div class="cctv-name">Sotong Suwardi</div><div class="cctv-role">Juruwang Warung K. Tam</div></div>
+                  </div>
+                  <div class="cctv-card" style="--cd:500ms;">
+                    <div class="cctv-pic">
+                      <img src="assets/characters/cik_sendi.jpg" alt="Cik Sendi" />
+                      <span class="cctv-cam-tag">CAM #04</span><span class="cctv-q-stamp">?</span>
+                    </div>
+                    <div class="cctv-meta"><div class="cctv-name">Cik Sendi</div><div class="cctv-role">Saintis Silat Kuih Raya</div></div>
+                  </div>
+                </div>
+                <div class="cctv-foot-narr">
+                  4 penduduk Kampung Bikin Hal dikesan berhampiran Warung K. Tam malam tadi... <span>Salah seorang daripada mereka ialah PELAKU SEBENAR!</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="c-frame fx-hook" data-cpanel="6">
+              <div class="hook-scene">
+                <div class="hook-portrait-frame">
+                  <img src="assets/comic/06_detective_hook.jpg" alt="Detektif Span Bob Seluar Pelikat memegang kanta pembesar" />
+                  <span class="hook-det-tag">&#9733; SPAN BOB SELUAR PELIKAT &#9733;</span>
+                </div>
+                <div class="hook-copy">
+                  <span class="hook-kicker">MISI SIASATAN KAMPUNG BIKIN HAL</span>
+                  <h2 class="hook-title">SIAPAKAH <span>DALANG SEBENAR?!</span></h2>
+                  <div class="hook-bubble">
+                    <strong>Span Bob:</strong> &ldquo;Saya dah bersedia! Senang je ni cikgu!&rdquo; &mdash; Adakah <strong>Pak Lang Tong</strong> dalangnya, atau ada <strong>kejutan besar</strong> menanti di Kampung Bikin Hal?!
+                  </div>
+                  <div class="hook-actions">
+                    <a class="hook-cta-primary" href="./index.html#2">Buka Slaid Pengajaran &rarr;</a>
+                    <button type="button" class="hook-cta-secondary" id="comicIntroBobBtn">Intro Span Bob!</button>
+                    <button type="button" class="hook-cta-secondary" id="comicSeeGridBtn">Lihat 6 Panel</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="comic-grid-view" id="comicGridView">
+            <div class="cg-panel is-current" data-cg="1">
+              <img class="cg-bg" src="assets/comic/01_krusty_night.jpg" alt="Panel 1" />
+              <span class="cg-num">#1 &middot; 11:58 MLM</span>
+              <div class="cg-mini-cap">Warung K. Tam ditutup rapat... tapi lampu pejabat masih menyala!</div>
+              <div class="cg-lock-veil"><span>PANEL #1</span></div>
+            </div>
+            <div class="cg-panel is-locked" data-cg="2">
+              <img class="cg-bg" src="assets/comic/02_shadow_ladder.jpg" alt="Panel 2" />
+              <span class="cg-num">#2 &middot; 12:03 AM</span><span class="cg-mini-sfx" style="background:#0d9488;">SRRRK!</span>
+              <div class="cg-mini-cap">Bayang misteri menyandarkan tangga kayu ke tingkap pejabat!</div>
+              <div class="cg-lock-veil"><span>PANEL #2</span><small style="font-size:13px;color:#94a3b8;">Tekan Next &rarr;</small></div>
+            </div>
+            <div class="cg-panel is-locked" data-cg="3">
+              <img class="cg-bg" src="assets/comic/03_vault_heist.jpg" alt="Panel 3" />
+              <span class="cg-num">#3 &middot; 12:07 AM</span><span class="cg-mini-sfx" style="background:#f97316;color:#131b3a;">KLIK!!</span>
+              <div class="cg-mini-cap">Resipi Burger Ketam Rangup dicuri! Tinggal kod &amp; buih teh...</div>
+              <div class="cg-lock-veil"><span>PANEL #3</span><small style="font-size:13px;color:#94a3b8;">Tekan Next &rarr;</small></div>
+            </div>
+            <div class="cg-panel is-locked" data-cg="4">
+              <img class="cg-bg" src="assets/comic/04_spongebob_panic.jpg" alt="Panel 4" />
+              <span class="cg-num">#4 &middot; 07:30 PAGI</span><span class="cg-mini-sfx">TIDAAAK!!</span>
+              <div class="cg-mini-cap">Span Bob &amp; Tauke K. Tam gempar! Peti besi kosong &amp; bil elektrik naik!</div>
+              <div class="cg-lock-veil"><span>PANEL #4</span><small style="font-size:13px;color:#94a3b8;">Tekan Next &rarr;</small></div>
+            </div>
+            <div class="cg-panel is-locked" data-cg="5">
+              <div class="cg-mini-cctv">
+                <img src="assets/characters/pak_lang_tong.jpg" alt="Pak Lang Tong" />
+                <img src="assets/characters/pak_tarik.jpg" alt="Pak Tarik" />
+                <img src="assets/characters/sotong_suwardi.jpg" alt="Sotong Suwardi" />
+                <img src="assets/characters/cik_sendi.jpg" alt="Cik Sendi" />
+              </div>
+              <span class="cg-num">#5 &middot; CCTV</span><span class="cg-mini-sfx">● REC</span>
+              <div class="cg-mini-cap">4 suspek CCTV: Pak Lang Tong, Pak Tarik, Sotong Suwardi &amp; Cik Sendi!</div>
+              <div class="cg-lock-veil"><span>PANEL #5</span><small style="font-size:13px;color:#94a3b8;">Tekan Next &rarr;</small></div>
+            </div>
+            <div class="cg-panel is-locked" data-cg="6">
+              <img class="cg-bg" src="assets/comic/06_detective_hook.jpg" alt="Panel 6" style="object-position:center 22%;" />
+              <span class="cg-num">#6 &middot; MISI ANDA</span><span class="cg-mini-sfx" style="background:#facc15;color:#131b3a;">SIAPA?!</span>
+              <div class="cg-mini-cap">Detektif Span Bob bersedia! Siapakah dalang sebenar di Kampung Bikin Hal?</div>
+              <div class="cg-lock-veil"><span>PANEL #6</span><small style="font-size:13px;color:#94a3b8;">Tekan Next &rarr;</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('stage');
+      function fit() {
+        const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+        stage.style.transform = `translate(${(window.innerWidth - 1920 * s) / 2}px, ${(window.innerHeight - 1080 * s) / 2}px) scale(${s})`;
+      }
+      fit();
+      window.addEventListener('resize', fit);
+
+      let audioCtx = null;
+      function getAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      const shell = document.getElementById('comicShell');
+      const frames = Array.from(document.querySelectorAll('[data-cpanel]'));
+      const gridPanels = Array.from(document.querySelectorAll('[data-cg]'));
+      const pills = Array.from(document.querySelectorAll('[data-cpick]'));
+      const modeBtn = document.getElementById('comicModeBtn');
+      const modeLabel = document.getElementById('comicModeLabel');
+      const autoBtn = document.getElementById('comicAutoBtn');
+      const autoLabel = document.getElementById('comicAutoLabel');
+      const sfxBtn = document.getElementById('comicSfxBtn');
+      const sfxLabel = document.getElementById('comicSfxLabel');
+      const replaySfxBtn = document.getElementById('comicReplaySfxBtn');
+      const COMIC_SFX_FILES = {
+        1: 'assets/comic/sfx/sfx_01_night_ocean.wav',
+        2: 'assets/comic/sfx/sfx_02_sneaky_ladder.wav',
+        3: 'assets/comic/sfx/sfx_03_vault_heist.wav',
+        4: 'assets/comic/sfx/sfx_04_shocked_panic.wav',
+        5: 'assets/comic/sfx/sfx_05_cctv_snap.wav',
+        6: 'assets/comic/sfx/sfx_06_detective_hook.wav',
+      };
+      // Warm-preload WAVs while playing via a single Safari-blessed Audio element
+      const audioPreload = Object.values(COMIC_SFX_FILES).map((src) => {
+        const a = new Audio(src);
+        a.preload = 'auto';
+        return a;
+      });
+      const sfxPlayer = new Audio();
+      sfxPlayer.preload = 'auto';
+      sfxPlayer.volume = 0.92;
+      let sfxPlayerSrcKey = null;
+      let sfxPlaySeq = 0;
+      let panel = 1, maxUnlocked = 1, sfxOn = true, autoTimer = null;
+
+      function setSfxPlayingUI(playing) {
+        if (sfxBtn) sfxBtn.classList.toggle('is-sfx-playing', Boolean(playing && sfxOn));
+      }
+
+      function stopSfx() {
+        sfxPlaySeq += 1;
+        try {
+          sfxPlayer.pause();
+          if (sfxPlayer.readyState >= 1) sfxPlayer.currentTime = 0;
+        } catch (_) {}
+        setSfxPlayingUI(false);
+      }
+
+      function playSfxFallback(n) {
+        const ctx = getAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        if (n === 1) {
+          [392, 523.25].forEach((f, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(f, now + i * 0.14);
+            g.gain.setValueAtTime(0.001, now + i * 0.14); g.gain.linearRampToValueAtTime(0.18, now + i * 0.14 + 0.04);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.6);
+            o.connect(g); g.connect(ctx.destination); o.start(now + i * 0.14); o.stop(now + i * 0.14 + 0.65);
+          });
+        } else if (n === 2) {
+          [220, 207.65, 196].forEach((f, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.16);
+            g.gain.setValueAtTime(0.24, now + i * 0.16); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.16 + 0.18);
+            o.connect(g); g.connect(ctx.destination); o.start(now + i * 0.16); o.stop(now + i * 0.16 + 0.2);
+          });
+        } else if (n === 3) {
+          [880, 146.83, 174.61].forEach((f, i) => {
+            const t = now + (i === 0 ? 0 : 0.14);
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = i === 0 ? 'square' : 'sawtooth'; o.frequency.setValueAtTime(f, t);
+            g.gain.setValueAtTime(i === 0 ? 0.2 : 0.16, t); g.gain.exponentialRampToValueAtTime(0.001, t + (i === 0 ? 0.1 : 0.75));
+            o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.8);
+          });
+        } else if (n === 4) {
+          const gasp = ctx.createOscillator(), gg = ctx.createGain();
+          gasp.type = 'triangle'; gasp.frequency.setValueAtTime(260, now); gasp.frequency.exponentialRampToValueAtTime(1180, now + 0.24);
+          gg.gain.setValueAtTime(0.28, now); gg.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          gasp.connect(gg); gg.connect(ctx.destination); gasp.start(now); gasp.stop(now + 0.3);
+
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sawtooth'; o.frequency.setValueAtTime(520, now + 0.26); o.frequency.linearRampToValueAtTime(920, now + 0.48);
+          o.frequency.linearRampToValueAtTime(480, now + 0.7); o.frequency.linearRampToValueAtTime(960, now + 0.92);
+          g.gain.setValueAtTime(0.22, now + 0.26); g.gain.exponentialRampToValueAtTime(0.001, now + 1.05);
+          o.connect(g); g.connect(ctx.destination); o.start(now + 0.26); o.stop(now + 1.08);
+        } else if (n === 5) {
+          [0, 0.14, 0.28, 0.42].forEach((d) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'square'; o.frequency.setValueAtTime(1350, now + d); o.frequency.exponentialRampToValueAtTime(260, now + d + 0.05);
+            g.gain.setValueAtTime(0.2, now + d); g.gain.exponentialRampToValueAtTime(0.001, now + d + 0.06);
+            o.connect(g); g.connect(ctx.destination); o.start(now + d); o.stop(now + d + 0.065);
+          });
+        } else if (n === 6) {
+          [392, 493.88, 587.33, 783.99].forEach((f, i) => {
+            const t = now + i * 0.09;
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
+            g.gain.setValueAtTime(0.24, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+            o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.58);
+          });
+        }
+      }
+
+      function playSfx(n) {
+        if (!sfxOn) return;
+        stopSfx();
+        const key = String(n);
+        const src = COMIC_SFX_FILES[key];
+        if (!src) { playSfxFallback(n); return; }
+        const seq = sfxPlaySeq;
+        try {
+          sfxPlayer.volume = 0.92;
+          if (sfxPlayerSrcKey !== key) {
+            sfxPlayer.src = src;
+            sfxPlayerSrcKey = key;
+          } else if (sfxPlayer.readyState >= 1) {
+            try { sfxPlayer.currentTime = 0; } catch (_) {}
+          }
+          setSfxPlayingUI(true);
+          sfxPlayer.onended = () => {
+            if (seq === sfxPlaySeq) setSfxPlayingUI(false);
+          };
+          sfxPlayer.onerror = () => {
+            if (seq !== sfxPlaySeq) return;
+            setSfxPlayingUI(false);
+            playSfxFallback(n);
+          };
+          const p = sfxPlayer.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch((err) => {
+              if (seq !== sfxPlaySeq) return;
+              setSfxPlayingUI(false);
+              if (err && err.name !== 'NotAllowedError' && err.name !== 'AbortError') playSfxFallback(n);
+            });
+          }
+        } catch (_) {
+          if (seq === sfxPlaySeq) {
+            setSfxPlayingUI(false);
+            playSfxFallback(n);
+          }
+        }
+      }
+
+      function replayCurrentPanelFx() {
+        if (!sfxOn) {
+          sfxOn = true;
+          sfxBtn.classList.add('is-on');
+          sfxLabel.textContent = 'Bunyi: ON';
+        }
+        const activeFrame = frames.find((f) => Number(f.getAttribute('data-cpanel')) === panel);
+        if (activeFrame) {
+          activeFrame.classList.remove('is-active');
+          void activeFrame.offsetWidth;
+          activeFrame.classList.add('is-active');
+        }
+        playSfx(panel);
+      }
+
+      function stopAuto() {
+        if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+        autoBtn.classList.remove('is-on'); autoLabel.textContent = 'Auto-Main';
+      }
+
+      function go(n, sound = true) {
+        panel = Math.max(1, Math.min(6, n));
+        maxUnlocked = Math.max(maxUnlocked, panel);
+        frames.forEach((f) => {
+          const p = Number(f.getAttribute('data-cpanel'));
+          if (p === panel) { f.classList.remove('is-active'); void f.offsetWidth; f.classList.add('is-active'); }
+          else f.classList.remove('is-active');
+        });
+        gridPanels.forEach((gp) => {
+          const p = Number(gp.getAttribute('data-cg'));
+          gp.classList.toggle('is-locked', p > maxUnlocked);
+          gp.classList.toggle('is-current', p === panel);
+        });
+        pills.forEach((b) => {
+          const p = Number(b.getAttribute('data-cpick'));
+          b.classList.toggle('is-active', p === panel);
+          b.classList.toggle('is-seen', p <= maxUnlocked);
+        });
+        if (sound) playSfx(panel);
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => { stopAuto(); if (panel > 1) go(panel - 1); });
+      document.getElementById('nextBtn').addEventListener('click', () => { stopAuto(); if (panel < 6) go(panel + 1); });
+      document.getElementById('comicCinema').addEventListener('click', (e) => {
+        if (e.target.closest('button, a, .c-sfx-burst')) return;
+        stopAuto(); if (panel < 6) go(panel + 1);
+      });
+      modeBtn.addEventListener('click', () => {
+        const isGrid = shell.classList.toggle('is-grid-mode');
+        modeBtn.classList.toggle('is-on', isGrid);
+        modeLabel.textContent = isGrid ? 'Mod Sinema' : 'Mod 6 Panel';
+      });
+      autoBtn.addEventListener('click', () => {
+        if (autoTimer) { stopAuto(); return; }
+        if (panel >= 6) go(1);
+        else playSfx(panel);
+        autoBtn.classList.add('is-on'); autoLabel.textContent = 'Jeda Auto';
+        autoTimer = setInterval(() => { if (panel < 6) go(panel + 1); else stopAuto(); }, 4800);
+      });
+      replaySfxBtn.addEventListener('click', () => replayCurrentPanelFx());
+      sfxBtn.addEventListener('click', () => {
+        sfxOn = !sfxOn; sfxBtn.classList.toggle('is-on', sfxOn);
+        sfxLabel.textContent = sfxOn ? 'Bunyi: ON' : 'Bunyi: OFF';
+        if (!sfxOn) stopSfx();
+        else playSfx(panel);
+      });
+      document.querySelectorAll('.c-sfx-burst').forEach((badge) => {
+        badge.addEventListener('click', (e) => {
+          e.stopPropagation();
+          replayCurrentPanelFx();
+        });
+        badge.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            e.stopPropagation();
+            replayCurrentPanelFx();
+          }
+        });
+      });
+      document.getElementById('fsBtn').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+      });
+      pills.forEach((b) => b.addEventListener('click', () => { stopAuto(); go(Number(b.getAttribute('data-cpick'))); }));
+      gridPanels.forEach((gp) => gp.addEventListener('click', () => {
+        stopAuto(); go(Number(gp.getAttribute('data-cg')));
+        shell.classList.remove('is-grid-mode'); modeBtn.classList.remove('is-on'); modeLabel.textContent = 'Mod 6 Panel';
+      }));
+      document.getElementById('comicIntroBtn').addEventListener('click', () => {
+        stopAuto(); stopSfx();
+        if (window.KBH && window.KBH.intro) window.KBH.intro.play('span_bob');
+      });
+      document.getElementById('comicIntroBobBtn').addEventListener('click', () => {
+        stopAuto(); stopSfx();
+        if (window.KBH && window.KBH.intro) window.KBH.intro.play('span_bob');
+      });
+      document.getElementById('comicSeeGridBtn').addEventListener('click', () => {
+        stopAuto(); maxUnlocked = 6; go(6, false);
+        shell.classList.add('is-grid-mode'); modeBtn.classList.add('is-on'); modeLabel.textContent = 'Mod Sinema';
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+          e.preventDefault(); stopAuto(); if (panel < 6) go(panel + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault(); stopAuto(); if (panel > 1) go(panel - 1);
+        } else if (e.key === 'f' || e.key === 'F') {
+          document.getElementById('fsBtn').click();
+        } else if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault(); replayCurrentPanelFx();
+        } else if (e.key === 'm' || e.key === 'M') {
+          e.preventDefault(); sfxBtn.click();
+        } else if (e.key === 'i' || e.key === 'I') {
+          e.preventDefault();
+          if (window.KBH && window.KBH.intro) window.KBH.intro.play('span_bob');
+        } else if (e.key === 'Escape' && window.KBH && window.KBH.intro && window.KBH.intro.isOpen()) {
+          e.preventDefault(); window.KBH.intro.close();
+        }
+      });
+      window.comicApp = { go, playSfx, stopSfx, replayCurrentPanelFx };
+    })();
+  </script>
+  <script src="./assets/js/kbh-characters.js"></script>
+  <script src="./assets/js/kbh-audio.js"></script>
+  <script src="./assets/js/kbh-intro.js"></script>
+</body>
+</html>

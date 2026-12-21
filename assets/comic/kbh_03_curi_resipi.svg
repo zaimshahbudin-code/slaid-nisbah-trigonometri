@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="p3Burst" cx="48%" cy="46%" r="62%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="32%" stop-color="#f97316"/>
+      <stop offset="72%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#070a18"/>
+    </radialGradient>
+    <radialGradient id="bottleGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#facc15" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- High-Energy Action Heist Background -->
+  <rect width="1600" height="900" fill="url(#p3Burst)"/>
+  <!-- Dramatic Comic Speed Rays Radiating From Vault -->
+  <g fill="#fef08a" opacity="0.2">
+    <polygon points="760,420 0,0 240,0"/>
+    <polygon points="760,420 520,0 760,0"/>
+    <polygon points="760,420 1060,0 1320,0"/>
+    <polygon points="760,420 1600,120 1600,360"/>
+    <polygon points="760,420 1600,620 1600,860"/>
+    <polygon points="760,420 0,580 0,840"/>
+  </g>
+
+  <!-- Funny Framed Photo of a Calculator on Tauke K. Tam's Office Wall! -->
+  <g transform="translate(1160, 146) rotate(8)" stroke="#141226" stroke-width="7" stroke-linejoin="round">
+    <rect x="0" y="0" width="188" height="220" rx="14" fill="#92400e"/>
+    <rect x="18" y="18" width="152" height="184" rx="6" fill="#fefce8"/>
+    <rect x="52" y="40" width="84" height="114" rx="10" fill="#475569"/>
+    <rect x="64" y="54" width="60" height="24" rx="4" fill="#bef264" stroke-width="4"/>
+    <text x="94" y="184" text-anchor="middle" fill="#991b1b" font-family="Bricolage Grotesque, sans-serif" font-size="16" font-weight="900" stroke="none">CINTA HATIKU</text>
+  </g>
+
+  <!-- Wooden Office Floor & Desk -->
+  <polygon points="0,700 1600,660 1600,900 0,900" fill="#5c2d0c" stroke="#141226" stroke-width="8"/>
+
+  <!-- CHUNKY IRON SAFE (PETI BESI) CRACKED WIDE OPEN! -->
+  <g transform="translate(220, 186) rotate(-4)" stroke="#141226" stroke-width="9" stroke-linejoin="round">
+    <!-- Safe Outer Body -->
+    <rect x="0" y="0" width="520" height="476" rx="28" fill="#334155"/>
+    <rect x="34" y="34" width="452" height="408" rx="16" fill="#0f172a"/>
+    <!-- Inner Golden Flash Glow -->
+    <rect x="46" y="46" width="428" height="384" rx="12" fill="#fde047" opacity="0.22" stroke="none"/>
+    <!-- Empty Pedestal Inside Safe -->
+    <rect x="172" y="366" width="176" height="36" rx="10" fill="#92400e"/>
+
+    <!-- Swung-Open Heavy Iron Safe Door (Left) -->
+    <g transform="translate(-140, 24)">
+      <polygon points="140,0 0,40 0,432 140,398" fill="#475569"/>
+      <circle cx="64" cy="218" r="56" fill="#94a3b8"/>
+      <circle cx="64" cy="218" r="22" fill="#1e293b"/>
+      <line x1="64" y1="162" x2="64" y2="274" stroke="#141226" stroke-width="9"/>
+      <line x1="16" y1="218" x2="112" y2="218" stroke="#141226" stroke-width="9"/>
+    </g>
+  </g>
+
+  <!-- GLOWING BOTTLE OF RESIPI RAHSIA BEING SNATCHED BY MYSTERIOUS GLOVED HAND! -->
+  <circle cx="850" cy="408" r="230" fill="url(#bottleGlow)"/>
+  <g transform="translate(830, 392) rotate(14)">
+    <!-- Radiant Glass Bottle -->
+    <g stroke="#141226" stroke-width="8" stroke-linejoin="round">
+      <!-- Golden Cork -->
+      <rect x="-26" y="-158" width="52" height="34" rx="8" fill="#d97706"/>
+      <!-- Bottle Glass Body -->
+      <path d="M -30 -124 L 30 -124 L 34 -80 L 78 -36 L 78 112 C 78 136 58 152 34 152 L -34 152 C -58 152 -78 136 -78 112 L -78 -36 L -34 -80 Z"
+            fill="#bae6fd" fill-opacity="0.88"/>
+      <!-- Rolled Golden Secret Recipe Scroll Inside -->
+      <rect x="-34" y="-32" width="68" height="148" rx="14" fill="#fef08a" stroke="#b45309" stroke-width="6"/>
+      <rect x="-40" y="28" width="80" height="22" rx="6" fill="#dc2626" stroke="#141226" stroke-width="5"/>
+      <!-- Bottle Label -->
+      <rect x="-66" y="72" width="132" height="44" rx="8" fill="#ffffff" stroke="#141226" stroke-width="5"/>
+      <text x="0" y="92" text-anchor="middle" fill="#dc2626" font-family="Bricolage Grotesque, sans-serif" font-size="16" font-weight="900" stroke="none">RESIPI RAHSIA</text>
+      <text x="0" y="109" text-anchor="middle" fill="#131b3a" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" stroke="none">WARUNG K. TAM</text>
+    </g>
+    <!-- Glass Specular Highlights -->
+    <path d="M -56 -24 L -56 84" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.8"/>
+
+    <!-- Mysterious Shadowy Gloved Hand Snatching Bottle Neck! -->
+    <g stroke="#141226" stroke-width="8" stroke-linejoin="round">
+      <path d="M 60 -132 L 320 -256 L 372 -152 L 94 -48 Z" fill="#0f172a"/>
+      <path d="M -46 -112 C -68 -112 -70 -78 -46 -76 L 52 -76 C 72 -76 74 -112 52 -112 Z" fill="#1e293b"/>
+      <path d="M -48 -72 C -70 -72 -72 -38 -48 -36 L 56 -36 C 76 -36 78 -72 56 -72 Z" fill="#1e293b"/>
+      <path d="M 38 -124 C 54 -150 96 -144 96 -108 L 82 -44 L 38 -48 Z" fill="#0f172a"/>
+    </g>
+  </g>
+
+  <!-- CLUES LEFT ON FLOOR: TORN MATH SCRAP + FROTHY TEH TARIK SPLASH! -->
+  <g transform="translate(884, 714) rotate(-8)">
+    <!-- Torn Paper Clue Scrap -->
+    <polygon points="0,0 184,12 162,92 12,102 22,52" fill="#fefce8" stroke="#141226" stroke-width="6" stroke-linejoin="round"/>
+    <text x="94" y="48" text-anchor="middle" fill="#dc2626" font-family="JetBrains Mono, monospace" font-size="22" font-weight="900">2 kos 30° + ...</text>
+    <text x="94" y="78" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="17" font-weight="800">53.1° ??</text>
+  </g>
+  <!-- Mysterious Frothy Teh Tarik Puddle & Bubbles! -->
+  <g transform="translate(1150, 742)">
+    <ellipse cx="90" cy="48" rx="110" ry="30" fill="#d97706" stroke="#141226" stroke-width="6"/>
+    <ellipse cx="78" cy="40" rx="68" ry="16" fill="#fef3c7" opacity="0.8"/>
+    <circle cx="150" cy="18" r="14" fill="#fef3c7" stroke="#141226" stroke-width="4.5"/>
+    <circle cx="182" cy="36" r="10" fill="#fef3c7" stroke="#141226" stroke-width="4"/>
+  </g>
+</svg>
