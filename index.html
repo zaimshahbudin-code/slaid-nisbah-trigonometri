@@ -2563,8 +2563,8 @@
     .winner-name { font-family: var(--font-display); font-size: 36px; font-weight: 800; color: var(--navy); }
 
     /* ========================================================================
-       FLOATING "KES MISTERI: PENCURI TROFI EMAS" — PERMAINAN DETEKTIF KUMPULAN
-       (Murid kekal duduk di meja kumpulan — tiada peranti, tiada perlu ke depan!)
+       FLOATING "KES MISTERI BERANGKAI KAMPUNG BIKIN HAL" — SELARAS LEMBARAN A4
+       (4 Petunjuk Berangkai P1[a] -> P2[b] -> P3[c] -> P4[a,b,c], tanpa A/B/C)
        ======================================================================== */
     .game-backdrop {
       position: fixed;
@@ -2579,14 +2579,14 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 220ms ease;
-      padding: 16px;
+      padding: 14px;
     }
     .game-backdrop.is-open { opacity: 1; pointer-events: auto; }
 
     .game-shell {
       position: relative;
-      width: min(1240px, 96vw);
-      height: min(700px, 93vh);
+      width: min(1320px, 97vw);
+      height: min(760px, 94vh);
       background:
         radial-gradient(circle at 86% 14%, rgba(250, 204, 21, 0.16) 0%, transparent 40%),
         radial-gradient(circle at 12% 88%, rgba(236, 72, 153, 0.18) 0%, transparent 44%),
@@ -2594,7 +2594,7 @@
         linear-gradient(150deg, #121338 0%, #1e1b4b 50%, #281b4b 100%);
       background-size: 100% 100%, 100% 100%, 26px 26px, 100% 100%;
       border: 4px solid var(--yellow);
-      border-radius: 28px;
+      border-radius: 26px;
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
       display: flex;
       flex-direction: column;
@@ -2621,7 +2621,7 @@
       justify-content: space-between;
       gap: 10px;
       padding: 9px 18px;
-      background: rgba(13, 16, 42, 0.88);
+      background: rgba(13, 16, 42, 0.9);
       border-bottom: 3px solid rgba(250, 204, 21, 0.45);
       flex-shrink: 0;
     }
@@ -2629,7 +2629,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-shrink: 0;
+      min-width: 0;
     }
     .game-siren {
       width: 36px;
@@ -2644,7 +2644,7 @@
     }
     .game-title {
       font-family: var(--font-display);
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 800;
       color: #ffffff;
       line-height: 1.1;
@@ -2652,19 +2652,27 @@
     }
     .game-sub {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       color: var(--yellow-bright);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       white-space: nowrap;
     }
 
-    /* 4 Clue Progress Tabs */
+    /* 4 Chained Clue Progress Tabs */
     .mission-tabs {
       display: flex;
-      gap: 6px;
+      align-items: center;
+      gap: 5px;
       flex-shrink: 0;
+    }
+    .m-tab-arrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      color: rgba(254, 240, 138, 0.65);
+      user-select: none;
     }
     .m-tab {
       appearance: none;
@@ -2689,6 +2697,19 @@
       color: var(--navy);
       border-color: var(--navy);
       box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+    }
+    .m-tab .m-tab-var {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(15, 23, 42, 0.45);
+      color: #fef08a;
+    }
+    .m-tab.is-active .m-tab-var {
+      background: var(--navy);
+      color: #fef08a;
     }
     .m-tab.is-cleared::after {
       content: '✓';
@@ -2740,12 +2761,12 @@
       place-items: center;
     }
 
-    /* Live Detective Team Scoreboard Strip */
+    /* Live 5-Group Detective Scoreboard Strip */
     .game-scoreboard {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      padding: 9px 20px;
+      grid-template-columns: repeat(var(--team-count, 5), minmax(0, 1fr));
+      gap: 8px;
+      padding: 8px 18px;
       background: rgba(13, 16, 42, 0.56);
       border-bottom: 2px solid rgba(255, 255, 255, 0.12);
       flex-shrink: 0;
@@ -2754,12 +2775,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 13px;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 12px;
       background: rgba(255, 255, 255, 0.08);
-      border: 2.5px solid rgba(255, 255, 255, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.18);
       cursor: pointer;
+      min-width: 0;
       transition: all 140ms ease;
     }
     .team-pill:hover { background: rgba(255, 255, 255, 0.14); }
@@ -2768,27 +2790,27 @@
       border-color: var(--yellow);
       box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.3);
     }
-    .team-info { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .team-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; border: 2px solid #ffffff; }
+    .team-info { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .team-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; border: 2px solid #ffffff; }
     .team-name {
       font-family: var(--font-display);
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .team-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .team-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .team-pts {
       font-family: var(--font-mono);
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--yellow-bright);
       background: rgba(13, 16, 42, 0.72);
-      padding: 3px 9px;
-      border-radius: 8px;
-      min-width: 48px;
+      padding: 2px 7px;
+      border-radius: 7px;
+      min-width: 40px;
       text-align: center;
     }
     .team-plus {
@@ -2797,10 +2819,10 @@
       background: #14b8a6;
       color: #ffffff;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
-      padding: 4px 7px;
-      border-radius: 7px;
+      padding: 3px 6px;
+      border-radius: 6px;
       cursor: pointer;
     }
     .team-plus:hover { background: #2dd4bf; color: var(--navy); }
@@ -2809,21 +2831,21 @@
     .game-body {
       flex: 1;
       display: grid;
-      grid-template-columns: 1.24fr 1fr;
-      gap: 16px;
-      padding: 14px 20px 18px;
+      grid-template-columns: 1.18fr 1.06fr;
+      gap: 14px;
+      padding: 12px 18px 14px;
       min-height: 0;
     }
 
-    /* Left: Detective Suspect Board (4 Polaroid Suspect Cards + Collected Clues Strip) */
+    /* Left: Detective Suspect Board (4 Polaroid Suspect Cards + Chained Evidence Log) */
     .mystery-board {
       background:
         radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px),
         linear-gradient(160deg, #231f54 0%, #1a1742 100%);
       background-size: 20px 20px, 100% 100%;
       border: 3.5px solid rgba(250, 204, 21, 0.55);
-      border-radius: 22px;
-      padding: 14px 16px;
+      border-radius: 20px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -2840,21 +2862,36 @@
     }
     .mb-head-title {
       font-family: var(--font-display);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       color: var(--yellow-bright);
       display: flex;
       align-items: center;
       gap: 8px;
     }
+    .mb-head-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .mb-case-stamp {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(220, 38, 38, 0.22);
+      border: 1.5px solid #f87171;
+      color: #fecaca;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
     .mb-suspect-count {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       background: rgba(255, 255, 255, 0.12);
       border: 1.5px solid rgba(255, 255, 255, 0.25);
       color: #ffffff;
-      padding: 4px 12px;
+      padding: 3px 11px;
       border-radius: 999px;
     }
 
@@ -2863,7 +2900,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
       min-height: 0;
     }
 
@@ -2872,13 +2909,13 @@
       background: #fffdf7;
       color: var(--navy);
       border: 3px solid var(--navy);
-      border-radius: 18px;
-      padding: 10px 12px;
+      border-radius: 16px;
+      padding: 9px 11px;
       display: grid;
-      grid-template-columns: 92px 1fr;
-      gap: 11px;
+      grid-template-columns: 88px 1fr;
+      gap: 10px;
       align-items: center;
-      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.34);
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.34);
       overflow: hidden;
       transition: transform 240ms ease, opacity 260ms ease, filter 260ms ease, border-color 240ms ease;
     }
@@ -2886,11 +2923,11 @@
     .suspect-card::before {
       content: '';
       position: absolute;
-      top: 6px;
+      top: 5px;
       left: 50%;
       transform: translateX(-50%);
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: #ef4444;
       border: 2px solid var(--navy);
@@ -2907,9 +2944,9 @@
     }
 
     .suspect-avatar {
-      width: 92px;
-      height: 118px;
-      border-radius: 13px;
+      width: 88px;
+      height: 124px;
+      border-radius: 12px;
       border: 2.5px solid var(--navy);
       overflow: hidden;
       flex-shrink: 0;
@@ -2919,27 +2956,37 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 18%;
+      object-position: center 16%;
       display: block;
     }
     .suspect-meta {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
       min-width: 0;
+    }
+    .suspect-code {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      background: var(--navy);
+      color: var(--yellow);
+      padding: 1.5px 7px;
+      border-radius: 999px;
     }
     .suspect-name {
       font-family: var(--font-display);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       color: var(--navy);
-      line-height: 1.1;
+      line-height: 1.08;
     }
     .suspect-role {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--slate);
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
     .suspect-traits {
       display: flex;
@@ -2950,12 +2997,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 3px 7px;
       border-radius: 7px;
       background: #f1f5f9;
-      border: 1.5px solid #e2e8f0;
+      border: 1.5px solid #cbd5e1;
       color: var(--navy);
     }
     .trait-row.is-match {
@@ -2969,8 +3016,26 @@
       color: #991b1b;
       text-decoration: line-through;
     }
-    .trait-k { opacity: 0.75; font-size: 11px; }
-    .trait-v { font-family: var(--font-mono); font-weight: 800; }
+    .trait-k {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--slate);
+    }
+    .trait-p {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      color: #ffffff;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .trait-p.p1 { background: var(--teal); }
+    .trait-p.p2 { background: var(--indigo); }
+    .trait-p.p3 { background: var(--coral); }
+    .trait-v { font-family: var(--font-mono); font-weight: 800; font-size: 12.5px; }
 
     /* Dramatic Red Rubber Stamp for Eliminated Suspects */
     .suspect-stamp {
@@ -2985,16 +3050,17 @@
     .suspect-card.is-cleared .suspect-stamp { display: flex; }
     .stamp-ink {
       font-family: var(--font-mono);
-      font-size: 18px;
+      font-size: 15.5px;
       font-weight: 900;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: #dc2626;
-      background: rgba(255, 255, 255, 0.9);
-      border: 4px solid #dc2626;
+      background: rgba(255, 255, 255, 0.94);
+      border: 3.5px solid #dc2626;
       border-radius: 10px;
-      padding: 5px 14px;
+      padding: 5px 12px;
       transform: rotate(-11deg);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
     }
     .culprit-banner {
       position: absolute;
@@ -3012,77 +3078,146 @@
       z-index: 6;
     }
     .suspect-card.is-culprit .culprit-banner { display: inline-block; }
-    .suspect-card.is-culprit .suspect-name { font-size: 16px; }
+    .suspect-card.is-culprit .suspect-name { font-size: 15.5px; }
 
-    /* Collected Evidence Strip at Bottom of Crime Board */
+    /* Chained Evidence Log Strip (Mirrors Muka 1 Borang Rekod Bukti Berangkai) */
     .clue-strip {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      grid-template-columns: 1fr 14px 1fr 14px 1fr 14px 1fr;
+      align-items: center;
+      gap: 4px;
       flex-shrink: 0;
     }
+    .clue-arrow {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--yellow);
+      opacity: 0.78;
+    }
     .clue-slot {
-      padding: 7px 10px;
-      border-radius: 11px;
+      padding: 6px 8px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.08);
-      border: 2px dashed rgba(255, 255, 255, 0.25);
+      border: 2px dashed rgba(255, 255, 255, 0.28);
       text-align: center;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 10px;
       font-weight: 800;
-      color: rgba(255, 255, 255, 0.6);
+      color: rgba(255, 255, 255, 0.72);
+      cursor: pointer;
+      transition: all 140ms ease;
     }
+    .clue-slot:hover { background: rgba(255, 255, 255, 0.14); }
+    .clue-slot.is-current { border-color: var(--yellow); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.28); }
     .clue-slot.is-found {
       background: rgba(20, 184, 166, 0.24);
       border-style: solid;
       border-color: #5eead4;
       color: #ffffff;
     }
-    .clue-slot span { display: block; color: var(--yellow-bright); font-size: 13px; margin-top: 2px; }
+    .clue-slot-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--yellow-bright);
+    }
+    .clue-var-tag {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #5eead4;
+    }
 
-    /* Right: Interactive Seated Clue Card (A / B / C Mystery Riddle!) */
+    /* Right: Chained Investigation & Verification Panel (100% Selari Muka 2 Lembaran) */
     .game-panel {
       background: #ffffff;
       color: var(--navy);
       border: 3.5px solid var(--navy);
-      border-radius: 22px;
-      padding: 12px 16px;
+      border-radius: 20px;
+      padding: 12px 15px;
       box-shadow: 0 8px 0 rgba(0, 0, 0, 0.35);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
+      justify-content: flex-start;
+      gap: 7px;
       min-height: 0;
       overflow-y: auto;
+    }
+    .gp-top-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
     }
     .gp-badge-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+    .gp-badges-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+      min-width: 0;
     }
     .gp-sp {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 9.8px;
       font-weight: 800;
-      padding: 4px 11px;
+      padding: 3px 8px;
       border-radius: 999px;
       background: var(--indigo);
       color: #ffffff;
       border: 2px solid var(--navy);
+      white-space: nowrap;
     }
+    .gp-tool-pill {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2.5px 7px;
+      border-radius: 7px;
+      border: 2px solid var(--navy);
+      white-space: nowrap;
+    }
+    .gp-tool-pill.is-nocalc { background: #dc2626; color: #ffffff; }
+    .gp-tool-pill.is-calc { background: #059669; color: #ffffff; }
+    .gp-chain-pill {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2.5px 7px;
+      border-radius: 7px;
+      background: var(--yellow);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      white-space: nowrap;
+    }
+    .gp-chain-pill.is-final { background: #be185d; color: #ffffff; }
+
     .gp-timer-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: var(--navy);
       color: var(--yellow-bright);
       border: 2px solid var(--navy);
       border-radius: 999px;
-      padding: 2px 5px 2px 11px;
+      padding: 2px 4px 2px 9px;
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 800;
+      flex-shrink: 0;
     }
     .gp-timer-pill.is-warn { background: #b91c1c; color: #fef08a; }
     .gp-timer-btn {
@@ -3091,121 +3226,313 @@
       background: var(--teal-bright);
       color: var(--navy);
       font-family: var(--font-display);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 2px 7px;
       border-radius: 999px;
       cursor: pointer;
     }
     .gp-timer-btn:hover { background: var(--yellow); }
 
+    .gp-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
     .gp-title {
       font-family: var(--font-display);
-      font-size: 20px;
+      font-size: 18.5px;
       font-weight: 800;
       color: var(--navy);
       line-height: 1.15;
     }
     .gp-brief {
-      font-size: 14px;
+      font-size: 13.2px;
       font-weight: 600;
-      line-height: 1.36;
+      line-height: 1.38;
       color: var(--slate);
-      background: #fffbeb;
-      border: 2.5px solid var(--navy);
-      border-left: 6px solid var(--coral);
-      border-radius: 13px;
-      padding: 8px 12px;
+      margin: 0;
     }
     .gp-brief strong { color: var(--navy); font-weight: 800; }
+    .gp-brief em { font-style: italic; padding-right: 2px; }
 
-    /* Big Seated-Group Mystery Answer Options (A / B / C) */
-    .mystery-options {
+    /* Chained Variable Chips (Matches Worksheet var-box & var-mini) */
+    .gm-var-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      border: 1.8px solid currentColor;
+      vertical-align: 1px;
+    }
+    .gm-var-mini.var-a { background: #ccfbf1; color: #0f766e; }
+    .gm-var-mini.var-b { background: #e0e7ff; color: #3730a3; }
+    .gm-var-mini.var-c { background: #ffedd5; color: #9a3412; }
+
+    .gm-var-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 7px;
+      border: 2.5px dashed var(--navy);
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.92em;
+      font-weight: 800;
+      vertical-align: middle;
+      margin: 0 2px;
+      line-height: 1;
+    }
+    .gm-var-box.var-a { background: #ccfbf1; border-color: #0d9488; color: #0f766e; }
+    .gm-var-box.var-b { background: #e0e7ff; border-color: #4f46e5; color: #3730a3; }
+    .gm-var-box.var-c { background: #ffedd5; border-color: #ea580c; color: #9a3412; }
+    .gm-var-box.is-unlocked {
+      border-style: solid;
+      font-style: normal;
+      box-shadow: 0 2px 0 rgba(19, 27, 58, 0.25);
+    }
+
+    /* Hero Worksheet Equation Box */
+    .gp-eq-card {
+      border: 3px solid var(--navy);
+      border-left: 8px solid var(--teal);
+      border-radius: 13px;
+      background: #fffdf6;
+      padding: 8px 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 0 rgba(19, 27, 58, 0.14);
     }
-    .m-opt-btn {
-      appearance: none;
-      border: 3px solid var(--navy);
-      border-radius: 13px;
-      background: #f8fafc;
+    .gp-eq-main {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 800;
       color: var(--navy);
-      padding: 7px 14px;
-      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      text-align: center;
+    }
+    .gp-eq-chain-note {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1.5px solid #99f6e4;
+      padding: 2.5px 10px;
+      border-radius: 999px;
+    }
+    .gp-eq-chain-note.is-pending {
+      color: #9a3412;
+      background: #fff7ed;
+      border-color: #fdba74;
+    }
+
+    /* Interactive Relay Verification Bar (No A/B/C — Mirrors Worksheet Relay Slots!) */
+    .gp-check-bar {
+      border: 2.5px solid var(--navy);
+      border-radius: 13px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      text-align: left;
-      box-shadow: 0 4px 0 var(--navy);
-      transition: transform 110ms ease, box-shadow 110ms ease, background 140ms ease;
+      flex-wrap: wrap;
     }
-    .m-opt-btn:hover:not(:disabled) {
-      background: var(--yellow-soft);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 0 var(--navy);
-    }
-    .m-opt-btn:active:not(:disabled) {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 var(--navy);
-    }
-    .m-opt-btn.is-correct {
-      background: #ccfbf1;
-      border-color: #0f766e;
-      box-shadow: 0 4px 0 #0f766e;
-    }
-    .m-opt-btn.is-wrong {
-      background: #fee2e2;
-      border-color: #dc2626;
-      opacity: 0.72;
-      box-shadow: none;
-    }
-    .m-opt-left {
+    .gp-check-bar.bg-p1 { background: #ccfbf1; }
+    .gp-check-bar.bg-p2 { background: #e0e7ff; }
+    .gp-check-bar.bg-p3 { background: #ffedd5; }
+    .gp-check-bar.bg-p4 { background: #fef9c3; }
+    .gp-check-inputs {
       display: flex;
       align-items: center;
-      gap: 10px;
-    }
-    .m-opt-letter {
-      width: 31px;
-      height: 31px;
-      border-radius: 9px;
-      background: var(--indigo);
-      color: #ffffff;
-      border: 2px solid var(--navy);
+      gap: 7px;
       font-family: var(--font-display);
-      font-size: 16px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      flex-wrap: wrap;
+    }
+    .gp-ans-input {
+      width: 82px;
+      height: 36px;
+      border: 2.5px solid var(--navy);
+      border-radius: 9px;
+      background: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      text-align: center;
+      padding: 0 6px;
+      outline: none;
+    }
+    .gp-ans-input.sm { width: 60px; }
+    .gp-ans-input:focus {
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.28);
+      border-color: var(--indigo);
+    }
+    .gp-ans-input:disabled {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #059669;
+    }
+    .gp-verify-btn {
+      appearance: none;
+      border: 2.5px solid var(--navy);
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--yellow);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 7px 14px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+      white-space: nowrap;
+      transition: transform 100ms ease;
+    }
+    .gp-verify-btn:hover:not(:disabled) { transform: translateY(-1px); background: #1e2959; }
+    .gp-verify-btn:disabled { opacity: 0.6; cursor: default; }
+    .gp-relay-dest {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid var(--navy);
+      padding: 3px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+
+    /* Step-by-Step Jalan Kira Card inside Kes Misteri */
+    .gp-steps-box {
+      border: 2.5px dashed #94a3b8;
+      border-radius: 13px;
+      background: #f8fafc;
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .gp-steps-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .gp-steps-lbl {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--slate);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .gp-steps-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .gp-step-btn {
+      appearance: none;
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      background: var(--teal);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 11px;
+      cursor: pointer;
+      box-shadow: 0 2.5px 0 var(--navy);
+      white-space: nowrap;
+    }
+    .gp-step-btn:hover:not(:disabled) { filter: brightness(1.06); }
+    .gp-step-btn:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
+    .gp-step-btn.is-ghost {
+      background: #ffffff;
+      color: var(--navy);
+    }
+
+    .gp-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .gp-step-empty {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #64748b;
+      text-align: center;
+      padding: 10px 6px;
+    }
+    .gp-step-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.28;
+    }
+    .gp-step-item.is-final {
+      background: #ecfdf5;
+      border-color: #0d9488;
+      color: #065f46;
+    }
+    .gp-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: var(--yellow);
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 800;
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
-    .m-opt-btn.is-correct .m-opt-letter { background: #10b981; }
-    .m-opt-btn.is-wrong .m-opt-letter { background: #dc2626; }
-    .m-opt-val {
-      font-size: 19px;
-      line-height: 1.1;
-      font-weight: 800;
-      color: var(--navy);
+    .gp-step-item.is-final .gp-step-num {
+      background: #0d9488;
+      color: #ffffff;
     }
-    .m-opt-val .frac { font-size: 0.85em; }
-    .m-opt-hint {
+    .gp-calc-kbd {
+      display: inline-block;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
-      color: var(--slate);
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      padding: 3px 9px;
-      border-radius: 8px;
-      white-space: nowrap;
+      background: #1e293b;
+      color: #fef08a;
+      padding: 1px 6px;
+      border-radius: 5px;
+      vertical-align: 1px;
     }
 
     .mystery-feedback {
       display: none;
       padding: 7px 11px;
       border-radius: 11px;
-      font-size: 13px;
+      font-size: 12.8px;
       font-weight: 700;
       line-height: 1.32;
       border: 2.5px solid var(--navy);
@@ -3218,6 +3545,8 @@
       display: flex;
       gap: 10px;
       flex-shrink: 0;
+      margin-top: auto;
+      padding-top: 2px;
     }
     .gp-fire-btn {
       flex: 1;
@@ -3227,7 +3556,7 @@
       background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
       color: #ffffff;
       font-family: var(--font-display);
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       padding: 8px 14px;
       cursor: pointer;
@@ -3235,85 +3564,79 @@
       transition: transform 100ms ease, box-shadow 100ms ease;
     }
     .gp-fire-btn:hover { filter: brightness(1.06); transform: translateY(-2px); }
-    .gp-proof-btn {
-      appearance: none;
-      border: 3px solid var(--navy);
-      border-radius: 15px;
-      background: var(--yellow-soft);
-      color: var(--navy);
-      font-family: var(--font-display);
-      font-size: 14.5px;
-      font-weight: 800;
-      padding: 10px 14px;
-      cursor: pointer;
-      box-shadow: 0 5px 0 var(--navy);
-    }
 
     /* Grand Case-Solved Trophy Overlay */
     .game-podium {
       position: absolute;
       inset: 0;
-      background: rgba(13, 16, 42, 0.94);
+      background: rgba(13, 16, 42, 0.95);
       z-index: 15;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 13px;
       text-align: center;
       padding: 24px;
     }
     .game-podium.is-shown { display: flex; }
     .podium-crown {
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       background: var(--yellow);
       color: var(--navy);
-      padding: 7px 20px;
+      padding: 6px 20px;
       border-radius: 999px;
       border: 3px solid var(--navy);
     }
     .podium-title {
       font-family: var(--font-display);
-      font-size: 40px;
+      font-size: 38px;
       font-weight: 800;
       color: #ffffff;
       line-height: 1.1;
     }
     .podium-culprit-box {
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 6px;
       background: rgba(250, 204, 21, 0.16);
       border: 3px solid var(--yellow);
       border-radius: 18px;
       padding: 12px 24px;
       font-family: var(--font-display);
-      font-size: 24px;
+      font-size: 21px;
       font-weight: 800;
       color: var(--yellow-bright);
     }
+    .podium-chain-summary {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #5eead4;
+    }
     .podium-winner {
       font-family: var(--font-display);
-      font-size: 28px;
+      font-size: 25px;
       font-weight: 800;
       color: #5eead4;
     }
     .podium-scores {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
       justify-content: center;
     }
     .podium-card {
       background: rgba(255, 255, 255, 0.12);
       border: 2.5px solid rgba(255, 255, 255, 0.25);
-      border-radius: 16px;
-      padding: 12px 22px;
-      min-width: 158px;
+      border-radius: 15px;
+      padding: 10px 18px;
+      min-width: 148px;
     }
     .podium-card.is-first {
       background: rgba(250, 204, 21, 0.22);
@@ -5858,17 +6181,18 @@
 
         <div class="wheel-controls">
           <label for="wheelNamesInput">Senarai Kumpulan atau Nama Murid (satu nama setiap baris):</label>
-          <textarea id="wheelNamesInput" class="wheel-textarea">Kumpulan 1
-Kumpulan 2
-Kumpulan 3
-Kumpulan 4</textarea>
+          <textarea id="wheelNamesInput" class="wheel-textarea">G1 Chef Spatula
+G2 Detektif Buih
+G3 Master Karate
+G4 Bintang Rock
+G5 Kapten Lanun</textarea>
           <div style="display:flex; gap:12px;">
             <button type="button" class="btn btn-coral" id="spinMainBtn" style="flex:1;">Putar Roda</button>
             <button type="button" class="btn btn-ghost" id="wheelResetBtn">Set Semula</button>
           </div>
           <div class="wheel-winner-box" id="wheelWinnerBox">
             <div class="winner-sub">Giliran Terpilih</div>
-            <div class="winner-name" id="wheelWinnerName">Kumpulan 1</div>
+            <div class="winner-name" id="wheelWinnerName">G1 Chef Spatula</div>
           </div>
         </div>
       </div>
@@ -5889,16 +6213,19 @@ Kumpulan 4</textarea>
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#131b3a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </div>
           <div>
-            <div class="game-sub">Detektif Kampung Bikin Hal &middot; Misi Trigonometri</div>
-            <h3 class="game-title" id="gameModalTitle">Kes Misteri: Resipi Rahsia Warung K. Tam</h3>
+            <div class="game-sub">Kampung Bikin Hal &middot; Misi Berangkai (P1 [a] &rarr; P2 [b] &rarr; P3 [c] &rarr; P4)</div>
+            <h3 class="game-title" id="gameModalTitle">Kes Misteri Warung K. Tam: Resipi Burger Ketam Rangup</h3>
           </div>
         </div>
 
-        <div class="mission-tabs" role="tablist" aria-label="Pilih Petunjuk">
-          <button type="button" class="m-tab is-active" data-mission="1">Petunjuk 1</button>
-          <button type="button" class="m-tab" data-mission="2">Petunjuk 2</button>
-          <button type="button" class="m-tab" data-mission="3">Petunjuk 3</button>
-          <button type="button" class="m-tab" data-mission="4">Peti Besi</button>
+        <div class="mission-tabs" role="tablist" aria-label="Pilih Petunjuk Berangkai">
+          <button type="button" class="m-tab is-active" data-mission="1">P1 <span class="m-tab-var">a</span></button>
+          <span class="m-tab-arrow">&rarr;</span>
+          <button type="button" class="m-tab" data-mission="2">P2 <span class="m-tab-var">b</span></button>
+          <span class="m-tab-arrow">&rarr;</span>
+          <button type="button" class="m-tab" data-mission="3">P3 <span class="m-tab-var">c</span></button>
+          <span class="m-tab-arrow">&rarr;</span>
+          <button type="button" class="m-tab" data-mission="4">P4 <span class="m-tab-var">Peti Besi</span></button>
         </div>
 
         <div class="game-top-actions">
@@ -5908,7 +6235,7 @@ Kumpulan 4</textarea>
         </div>
       </header>
 
-      <!-- Live 4-Group Detective Scoreboard Strip -->
+      <!-- Live 5-Group Detective Scoreboard Strip -->
       <div class="game-scoreboard" id="gameScoreboard" aria-label="Papan Markah Detektif"></div>
 
       <!-- Main 2-Column Investigation Board -->
@@ -5917,9 +6244,12 @@ Kumpulan 4</textarea>
           <div class="mb-head">
             <div class="mb-head-title">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              Papan Suspek Kampung Bikin Hal
+              Papan 4 Suspek &amp; Rekod Berangkai
             </div>
-            <span class="mb-suspect-count" id="suspectCountPill">4 Suspek Berbaki</span>
+            <div class="mb-head-right">
+              <span class="mb-case-stamp">SULIT &middot; KES #2</span>
+              <span class="mb-suspect-count" id="suspectCountPill">4 Suspek Berbaki</span>
+            </div>
           </div>
 
           <div class="suspect-grid" id="suspectGrid"></div>
@@ -5933,7 +6263,7 @@ Kumpulan 4</textarea>
       <!-- Grand Case-Solved Secret Formula Bottle Overlay -->
       <div class="game-podium" id="gamePodium">
         <span class="podium-crown">&#9733; PLOT TWIST KAMPUNG BIKIN HAL DIBONGKAR &#9733;</span>
-        <svg width="88" height="88" viewBox="0 0 96 96" role="img" aria-label="Botol Resipi Rahsia Warung K. Tam Ditemui">
+        <svg width="84" height="84" viewBox="0 0 96 96" role="img" aria-label="Botol Resipi Rahsia Warung K. Tam Ditemui">
           <!-- Golden Cork -->
           <rect x="39" y="10" width="18" height="12" rx="4" fill="#d97706" stroke="#ffffff" stroke-width="3"/>
           <!-- Glowing Glass Bottle -->
@@ -5945,11 +6275,12 @@ Kumpulan 4</textarea>
           <path d="M 18 28 L 21 20 L 24 28 L 32 31 L 24 34 L 21 42 L 18 34 L 10 31 Z" fill="#fde047"/>
           <path d="M 76 18 L 78 12 L 80 18 L 86 20 L 80 22 L 78 28 L 76 22 L 70 20 Z" fill="#fde047"/>
         </svg>
-        <h2 class="podium-title">Resipi Rahsia Ditemui!</h2>
+        <h2 class="podium-title">Resipi Burger Ketam Rangup Diselamatkan!</h2>
         <div class="podium-culprit-box">
-          <span>Pelaku Sebenar: Pak Tarik (Juara Teh Tarik 40m) &middot; &ldquo;Ingatkan sirap teh tarik sebab lapar!&rdquo; &middot; Kod: 26&deg; 45&prime;</span>
+          <span>Pelaku Sebenar: Pak Tarik (Juara Teh Tarik 40m) &middot; &ldquo;Ingatkan sirap teh tarik sebab lapar!&rdquo;</span>
+          <span class="podium-chain-summary">Rantaian Bukti: a = 2 (Zon 2) &rarr; b = 2 (2&radic;3) &rarr; c = 53 (53.1&deg;) &rarr; Kod Mangga: 2-6-4-5 (26&deg; 45&prime;)</span>
         </div>
-        <div class="podium-winner" id="podiumWinnerText">Pasukan Detektif Terbaik: Kumpulan 1</div>
+        <div class="podium-winner" id="podiumWinnerText">Pasukan Detektif Terbaik: Grup 1: Chef Spatula</div>
         <div class="podium-scores" id="podiumScoresGrid"></div>
         <div style="display:flex; gap:14px; margin-top:4px;">
           <button type="button" class="btn btn-teal" id="podiumReplayBtn">Siasat Semula</button>
@@ -7052,13 +7383,20 @@ Kumpulan 4</textarea>
       const winnerBox = document.getElementById('wheelWinnerBox');
       const winnerNameEl = document.getElementById('wheelWinnerName');
 
-      const WHEEL_COLORS = ['#14b8a6', '#f97316', '#6366f1', '#eab308', '#ec4899', '#0ea5e9', '#10b981', '#8b5cf6'];
+      const WHEEL_COLORS = ['#ea580c', '#2563eb', '#0d9488', '#9333ea', '#dc2626', '#eab308', '#ec4899', '#0ea5e9'];
+      const DEFAULT_TEAMS = [
+        'G1 Chef Spatula',
+        'G2 Detektif Buih',
+        'G3 Master Karate',
+        'G4 Bintang Rock',
+        'G5 Kapten Lanun',
+      ];
       let wheelAngle = 0;
       let wheelSpinning = false;
 
       function getSegments() {
         const lines = namesInput.value.split(/\n|,/).map((s) => s.trim()).filter(Boolean);
-        return lines.length >= 2 ? lines : ['Kumpulan 1', 'Kumpulan 2', 'Kumpulan 3', 'Kumpulan 4'];
+        return lines.length >= 2 ? lines : DEFAULT_TEAMS.slice();
       }
 
       function drawWheel() {
@@ -7129,7 +7467,7 @@ Kumpulan 4</textarea>
             winnerNameEl.textContent = segs[winIdx];
             winnerBox.classList.add('is-shown');
             playChime();
-            if (typeof selectGameTeam === 'function') selectGameTeam(winIdx % 4);
+            if (typeof selectGameTeam === 'function') selectGameTeam(winIdx);
           }
         }
         requestAnimationFrame(tick);
@@ -7148,15 +7486,15 @@ Kumpulan 4</textarea>
         if (typeof renderGameScoreboard === 'function') renderGameScoreboard();
       });
       document.getElementById('wheelResetBtn').addEventListener('click', () => {
-        namesInput.value = 'Kumpulan 1\nKumpulan 2\nKumpulan 3\nKumpulan 4';
+        namesInput.value = DEFAULT_TEAMS.join('\n');
         winnerBox.classList.remove('is-shown');
         drawWheel();
         if (typeof renderGameScoreboard === 'function') renderGameScoreboard();
       });
 
       /* ======================================================================
-         10. "KES MISTERI: SIAPA PENCURI TROFI EMAS?" — DETEKTIF TRIGONOMETRI
-         (Murid kekal duduk dalam kumpulan — tiada peranti, tiada ke depan!)
+         10. "KES MISTERI BERANGKAI KAMPUNG BIKIN HAL" — SELARAS LEMBARAN A4
+         (4 Petunjuk Berangkai P1[a] -> P2[b] -> P3[c] -> P4[a,b,c], tanpa A/B/C)
          ====================================================================== */
       const gameModal = document.getElementById('gameModal');
       const suspectGrid = document.getElementById('suspectGrid');
@@ -7171,120 +7509,235 @@ Kumpulan 4</textarea>
       const confettiCtx = confettiCanvas.getContext('2d');
       const missionTabs = Array.from(document.querySelectorAll('[data-mission]'));
 
-      const TEAM_COLORS = ['#14b8a6', '#f97316', '#6366f1', '#ec4899'];
+      const TEAM_COLORS = ['#ea580c', '#2563eb', '#0d9488', '#9333ea', '#dc2626', '#eab308', '#ec4899', '#0ea5e9'];
 
       const SUSPECTS = [
         {
           id: 'pak_lang_tong',
+          code: 'FAIL #KBH-01 · CAM #01',
           name: 'Pak Lang Tong',
           role: 'Saintis Baldi Hanyir',
           loc: 'Zon 2',
           locker: '2√3',
           angle: '36.9°',
-          eliminatedBy: 3, // PLOT TWIST: Tersingkir saat akhir!
-          avatarBg: '#ccfbf1',
+          eliminatedBy: 3, // PLOT TWIST: Tersingkir di P3!
         },
         {
           id: 'pak_tarik',
+          code: 'FAIL #KBH-02 · CAM #02',
           name: 'Pak Tarik',
           role: 'Juara Teh Tarik 40m',
           loc: 'Zon 2',
           locker: '2√3',
           angle: '53.1°',
           eliminatedBy: null, // PELAKU SEBENAR (PLOT TWIST)!
-          avatarBg: '#fef9c3',
         },
         {
           id: 'sotong_suwardi',
+          code: 'FAIL #KBH-03 · CAM #03',
           name: 'Sotong Suwardi',
           role: 'Juruwang Warung K. Tam',
           loc: 'Zon 2',
           locker: '√3',
           angle: '53.1°',
           eliminatedBy: 2,
-          avatarBg: '#ffedd5',
         },
         {
           id: 'cik_sendi',
+          code: 'FAIL #KBH-04 · CAM #04',
           name: 'Cik Sendi',
           role: 'Saintis Silat Kuih Raya',
           loc: 'Zon 1',
           locker: '√3',
           angle: '36.9°',
           eliminatedBy: 1,
-          avatarBg: '#ede9fe',
         },
       ];
 
+      function renderVarChip(name, val, unlocked) {
+        const cls = `gm-var-box var-${name} ${unlocked ? 'is-unlocked' : ''}`;
+        return `<span class="${cls}" title="Pemboleh ubah ${name}">${unlocked ? `${name}=${val}` : name}</span>`;
+      }
+
       const CLUES = {
         1: {
-          sp: 'SP 5.1.5 · GABUNGAN 5 JARI',
+          sp: 'SP 5.1.5 · 5 JARI',
           spBg: 'var(--teal)',
+          accent: '#0d9488',
+          toolLabel: 'TANPA KALKULATOR',
+          toolCls: 'is-nocalc',
+          chainTag: 'LANGKAH 1 · MULA DI SINI',
           pts: 100,
-          title: 'Petunjuk 1: Jejak Buih Warung K. Tam!',
-          brief: 'Jejak buih penyusup di Warung K. Tam menuju ke zon bernombor <strong>2 sin 30&deg; + tan 45&deg;</strong>. Hitung nilainya di meja tanpa kalkulator guna <strong>Teknik 5 Jari</strong>!',
-          options: [
-            { id: 'A', valHtml: '<span class="math">1</span>', tag: '→ Zon 1', ok: false, missMsg: 'Belum tepat! Ingat: sin 30° = 1/2, jadi 2(1/2) = 1. Kemudian tambah tan 45° = 1!' },
-            { id: 'B', valHtml: '<span class="math">2</span>', tag: '→ Zon 2', ok: true },
-            { id: 'C', valHtml: '<span class="math">3</span>', tag: '→ Zon 3', ok: false, missMsg: 'Terlebih! Semak semula: 2 sin 30° = 2(1/2) = 1, dan tan 45° = 1.' },
+          title: 'Petunjuk 1: Jejak Buih Warung K. Tam',
+          brief: 'Jejak buih penyusup di lantai menuju ke <strong>Zon <em>a</em></strong>. Hitung nilai tepat <strong><em>a</em></strong> tanpa kalkulator guna <strong>Teknik 5 Jari</strong>:',
+          eqHtml: () => `<span class="math"><em>a</em> = 2 sin 30&deg; + tan 45&deg;</span>`,
+          chainNote: () => ({ text: 'Rantaian Mula: Kira nilai a untuk dibawa ke P2 & P4', pending: false }),
+          relayBg: 'bg-p1',
+          relayDest: 'BAWA a → P2 & P4',
+          stepsLabel: 'Jalan Kira (Tanpa Kalkulator)',
+          steps: [
+            `Teknik 5 Jari: <span class="math">sin 30&deg; = <span class="m-frac"><span class="m-num">1</span><span class="m-bar"></span><span class="m-den">2</span></span></span> &nbsp;dan&nbsp; <span class="math">tan 45&deg; = 1</span>`,
+            `<span class="math"><em>a</em> = 2<span class="m-paren">(</span><span class="m-frac"><span class="m-num">1</span><span class="m-bar"></span><span class="m-den">2</span></span><span class="m-paren">)</span> + 1 = 1 + 1</span>`,
+            `<strong><span class="math"><em>a</em> = 2</span> &rarr; Zon 2</strong> &nbsp;(Bawa <strong><em>a</em> = 2</strong> &rarr; P2 &amp; P4)`,
           ],
-          winMsg: 'TEPAT! 2(1/2) + 1 = 2 → Penyusup di ZON 2! Cik Sendi (Zon 1) DIKECUALIKAN — Pak Lang Tong masih disyaki!',
-          evidenceLabel: 'Zon Warung K. Tam',
-          evidenceVal: 'Zon 2',
+          winMsg: 'TEPAT! a = 2 (Zon 2) → Cik Sendi (Zon 1) DIKECUALIKAN (P1)! Bawa a = 2 ke P2 & P4.',
+          evidenceLabel: 'P1 · Zon Warung',
+          evidenceMain: 'Zon 2',
+          evidenceVar: 'a = 2',
+          evidencePending: 'Zon ___',
+          varPending: 'a = ?',
+          checkInput(rawA) {
+            const s = String(rawA || '').trim().toLowerCase().replace(/^zon\s*/, '').replace(/^a\s*=\s*/, '');
+            if (!s) return { empty: true, msg: 'Masukkan nilai a daripada lembaran kumpulan atau klik "Langkah →".' };
+            const v = parseFloat(s.replace(',', '.'));
+            if (v === 2) return { ok: true };
+            if (v === 1) return { ok: false, msg: 'Belum tepat! 2 sin 30° = 2(1/2) = 1 — jangan lupa TAMBAH tan 45° = 1!' };
+            if (v === 3) return { ok: false, msg: 'Terlebih! Semak semula: 2 sin 30° = 2(1/2) = 1 (bukan 2), tambah tan 45° = 1.' };
+            return { ok: false, msg: 'Belum tepat! Semak Teknik 5 Jari: sin 30° = 1/2 dan tan 45° = 1, jadi a = 2(1/2) + 1.' };
+          },
         },
         2: {
-          sp: 'SP 5.1.5 · GABUNGAN SURD',
+          sp: 'SP 5.1.5 · SURD',
           spBg: 'var(--indigo)',
+          accent: '#4f46e5',
+          toolLabel: 'TANPA KALKULATOR',
+          toolCls: 'is-nocalc',
+          chainTag: 'LANGKAH 2 · PERLU [ a ]',
           pts: 150,
-          title: 'Petunjuk 2: Cebisan Kod Loker Dapur!',
-          brief: 'Di dapur Warung K. Tam terjumpa cebisan kod loker bertulis: <strong>2 kos 30&deg; + tan 60&deg;</strong>. Permudahkan dalam <strong>bentuk surd</strong> tanpa kalkulator!',
-          options: [
-            { id: 'A', valHtml: '<span class="math">' + buildSurdHTML('3') + '</span>', tag: 'Kod A', ok: false, missMsg: 'Baru separuh! 2 kos 30° = 2(√3/2) = √3, kemudian TAMBAH lagi tan 60° = √3.' },
-            { id: 'B', valHtml: '<span class="math">3' + buildSurdHTML('3') + '</span>', tag: 'Kod B', ok: false, missMsg: 'Bukan 3√3! Perhatikan angka 2 pada 2(√3/2) boleh dimansuhkan terus menjadi √3.' },
-            { id: 'C', valHtml: '<span class="math">2' + buildSurdHTML('3') + '</span>', tag: 'Kod C', ok: true },
+          title: 'Petunjuk 2: Cebisan Kod Loker Dapur',
+          brief: 'Gantikan nilai <span class="gm-var-mini var-a">a</span> daripada Petunjuk 1 untuk mencari kod loker dapur dalam <strong>bentuk surd <em>b</em>&radic;3</strong> (tanpa kalkulator):',
+          eqHtml: (st) => `<span class="math">${renderVarChip('a', 2, st.solved[1])}<span>kos 30&deg; + tan 60&deg; = <em>b</em></span>${buildSurdHTML('3')}</span>`,
+          chainNote: (st) => st.solved[1]
+            ? { text: '✓ Nilai a = 2 daripada P1 digantikan → 2 kos 30° + tan 60° = b√3', pending: false }
+            : { text: 'Rantaian: Gantikan nilai a daripada Petunjuk 1 ke dalam petak [a]', pending: true },
+          relayBg: 'bg-p2',
+          relayDest: 'BAWA b → P3 & P4',
+          stepsLabel: 'Jalan Kira (Bentuk Surd — Tanpa Kalkulator)',
+          steps: [
+            `Ganti <strong><em>a</em> = 2</strong> (dari P1): <span class="math">2 kos 30&deg; + tan 60&deg;</span>`,
+            `<span class="math">= 2<span class="m-paren">(</span><span class="m-frac"><span class="m-num">${buildSurdHTML('3')}</span><span class="m-bar"></span><span class="m-den">2</span></span><span class="m-paren">)</span> + ${buildSurdHTML('3')} = ${buildSurdHTML('3')} + ${buildSurdHTML('3')}</span>`,
+            `<strong>Kod = <span class="math">2${buildSurdHTML('3')}</span> &rArr; <span class="math"><em>b</em> = 2</span></strong> &nbsp;(Bawa <strong><em>b</em> = 2</strong> &rarr; P3 &amp; P4)`,
           ],
-          winMsg: 'TEPAT! 2(√3/2) + √3 = 2√3 → Sotong Suwardi (√3) DIKECUALIKAN! Tinggal 2 suspek akhir: PAK LANG TONG vs PAK TARIK!',
-          evidenceLabel: 'Kod Loker',
-          evidenceVal: '2√3',
+          winMsg: 'TEPAT! Kod = 2√3 (b = 2) → Sotong Suwardi (√3) DIKECUALIKAN (P2)! Baki 2 akhir: Pak Lang Tong vs Pak Tarik!',
+          evidenceLabel: 'P2 · Kod Loker',
+          evidenceMain: '2√3',
+          evidenceVar: 'b = 2',
+          evidencePending: '___√3',
+          varPending: 'b = ?',
+          checkInput(rawB) {
+            const s = String(rawB || '').trim().toLowerCase().replace(/^b\s*=\s*/, '').replace(/\s+/g, '');
+            if (!s) return { empty: true, msg: 'Masukkan nilai b (atau kod seperti 2√3) atau klik "Langkah →".' };
+            if (s === '2' || s === '2√3' || s === '2sqrt(3)' || s === '2sqrt3') return { ok: true };
+            if (s === '1' || s === '√3' || s === '1√3') return { ok: false, msg: 'Baru separuh! 2(√3/2) = √3, kemudian TAMBAH tan 60° = √3 → 2√3 (b = 2).' };
+            if (s === '3' || s === '3√3') return { ok: false, msg: 'Bukan 3√3! Angka 2 pada 2(√3/2) dimansuhkan jadi √3; maka √3 + √3 = 2√3 (b = 2).' };
+            if (s.includes('3/2') || s.includes('5/2') || s === '1.5' || s === '2.5') {
+              return { ok: false, msg: 'Diagnostik Rantaian: Pecahan 3/2 atau 5/2 berpunca daripada nilai a di P1 yang salah! Semak a = 2.' };
+            }
+            return { ok: false, msg: 'Belum tepat! Gantikan a = 2: 2(√3/2) + √3 = √3 + √3 = 2√3 ⇒ b = 2.' };
+          },
         },
         3: {
-          sp: 'SP 5.1.6 · KALKULATOR SHIFT + COS',
+          sp: 'SP 5.1.6 · SHIFT + COS',
           spBg: 'var(--coral)',
+          accent: '#ea580c',
+          toolLabel: 'KALKULATOR',
+          toolCls: 'is-calc',
+          chainTag: 'LANGKAH 3 · PERLU [b]',
           pts: 150,
-          title: 'Petunjuk 3: Pengimbas Pintu Pejabat!',
-          brief: 'Pengimbas pintu pejabat Tauke K. Tam mencatatkan <strong>kos &theta; = 0.6</strong>. Tekan <strong>SHIFT &rarr; cos &rarr; 0.6 &rarr; =</strong> untuk sudut <strong>&theta;</strong> (1 tempat perpuluhan)!',
-          options: [
-            { id: 'A', valHtml: '<span class="math">53.1&deg;</span>', tag: 'Sudut A', ok: true },
-            { id: 'B', valHtml: '<span class="math">36.9&deg;</span>', tag: 'Sudut B', ok: false, missMsg: '36.9° ialah sin⁻¹(0.6)! Pastikan tekan SHIFT → cos → 0.6 → =' },
-            { id: 'C', valHtml: '<span class="math">60.0&deg;</span>', tag: 'Sudut C', ok: false, missMsg: '60° ialah untuk kos θ = 0.5! Semak semula kos⁻¹(0.6) pada kalkulator.' },
+          title: 'Petunjuk 3: Pengimbas Pintu Pejabat',
+          brief: 'Gantikan nilai <span class="gm-var-mini var-b">b</span> daripada Petunjuk 2 ke dalam bacaan pintu pejabat Tauke K. Tam. Cari sudut <strong>&theta;</strong> betul kepada <strong>1 tempat perpuluhan</strong>:',
+          eqHtml: (st) => `<span class="math"><span>kos &theta; = 0.3 &times;</span>${renderVarChip('b', 2, st.solved[2])}</span>`,
+          chainNote: (st) => st.solved[2]
+            ? { text: '✓ Nilai b = 2 daripada P2 digantikan → kos θ = 0.3 × 2 = 0.6', pending: false }
+            : { text: 'Rantaian: Gantikan nilai b daripada Petunjuk 2 ke dalam petak [b]', pending: true },
+          relayBg: 'bg-p3',
+          relayDest: 'BAWA c → P4',
+          stepsLabel: 'Jalan Kira (Guna Kalkulator · SHIFT → cos)',
+          steps: [
+            `Ganti <strong><em>b</em> = 2</strong> (dari P2): <span class="math">kos &theta; = 0.3 &times; 2 = 0.6</span>`,
+            `Tekan <span class="gp-calc-kbd">SHIFT</span> &rarr; <span class="gp-calc-kbd">cos</span> &rarr; <strong>0.6</strong> &rarr; <span class="gp-calc-kbd">=</span> &rArr; <strong>53.130&deg;</strong>`,
+            `<strong><span class="math">&theta; = 53.1&deg;</span> &rArr; Darjah bulat, <span class="math"><em>c</em> = 53</span></strong> &nbsp;(Bawa ke P4)`,
           ],
-          winMsg: 'PLOT TWIST TERDAHSYAT! kos⁻¹(0.6) = 53.1°! Pak Lang Tong (36.9°) DIKECUALIKAN — Pelaku sebenar ialah PAK TARIK (ingatkan sirap teh tarik)!',
-          evidenceLabel: 'Sudut Pintu',
-          evidenceVal: '53.1°',
+          winMsg: 'PLOT TWIST TERDAHSYAT! θ = 53.1° (c = 53) → Pak Lang Tong (36.9°) DIKECUALIKAN (P3)! Pelaku sebenar ialah PAK TARIK!',
+          evidenceLabel: 'P3 · Sudut Pintu',
+          evidenceMain: '53.1°',
+          evidenceVar: 'c = 53',
+          evidencePending: '___°',
+          varPending: 'c = ?',
+          checkInput(rawTheta) {
+            const s = String(rawTheta || '').trim().replace(/[°\s]/g, '').replace(',', '.');
+            if (!s) return { empty: true, msg: 'Masukkan sudut θ (1 t.p., cth: 53.1) atau klik "Langkah →".' };
+            const v = parseFloat(s);
+            if (Math.abs(v - 53.1) < 0.06 || Math.abs(v - 53.13) < 0.05) return { ok: true };
+            if (Math.abs(v - 36.9) < 0.25 || v === 37) {
+              return { ok: false, msg: 'Diagnostik: 36.9° ialah sin⁻¹(0.6) — hampir tersilap tuduh Pak Lang Tong! Tekan SHIFT → cos → 0.6 → =' };
+            }
+            if (Math.abs(v - 72.5) < 0.4 || Math.abs(v - 25.8) < 0.4) {
+              return { ok: false, msg: 'Diagnostik Rantaian: 72.5° / 25.8° berpunca daripada nilai b di P2 salah (bukan 1 atau 3)! Semak b = 2.' };
+            }
+            if (Math.abs(v - 60) < 0.2) {
+              return { ok: false, msg: '60° ialah kos⁻¹(0.5)! Di sini kos θ = 0.3 × 2 = 0.6.' };
+            }
+            return { ok: false, msg: 'Belum tepat! Ganti b = 2 → kos θ = 0.6, tekan SHIFT → cos → 0.6 → = (1 t.p.).' };
+          },
         },
         4: {
           sp: 'SP 5.1.6 · DARJAH & MINIT',
           spBg: 'var(--berry)',
+          accent: '#be185d',
+          toolLabel: 'KALKULATOR',
+          toolCls: 'is-calc',
+          chainTag: 'AKHIR · [a, b, c]',
+          isFinalChain: true,
           pts: 200,
-          title: 'Pusingan Akhir: Buka Peti Besi Tauke K. Tam!',
-          brief: 'Pak Tarik tersorokkan botol Resipi Rahsia dalam peti besi Tauke K. Tam berkod <strong>sin <span class="m-var">x</span> = 0.45</strong>. Tekan <strong>SHIFT &rarr; sin &rarr; 0.45 &rarr; = &rarr; [&deg; &prime; &Prime;]</strong> untuk buka kunci!',
-          options: [
-            { id: 'A', valHtml: '<span class="math">26&deg; 45&prime;</span>', tag: 'Kunci A', ok: true },
-            { id: 'B', valHtml: '<span class="math">24&deg; 12&prime;</span>', tag: 'Kunci B', ok: false, missMsg: 'Kunci gagal! Semak semula: tekan SHIFT → sin → 0.45 → = → [° ′ ″].' },
-            { id: 'C', valHtml: '<span class="math">63&deg; 15&prime;</span>', tag: 'Kunci C', ok: false, missMsg: '63° 15\' ialah kos⁻¹(0.45)! Untuk peti besi ini, kira sin⁻¹(0.45)!' },
+          title: 'Petunjuk 4: Peti Besi Tauke K. Tam',
+          brief: 'Gantikan <span class="gm-var-mini var-a">a</span>, <span class="gm-var-mini var-b">b</span> dan <span class="gm-var-mini var-c">c</span> untuk mencari sudut kod peti besi <strong><em>x</em></strong> dalam <strong>darjah &amp; minit terdekat</strong> (<span class="gp-calc-kbd">&deg; &prime; &Prime;</span>):',
+          eqHtml: (st) => `<span class="math"><span>sin <em>x</em> =</span><span class="m-frac"><span class="m-num">${renderVarChip('c', 53, st.solved[3])}<span>&minus; (2 &times;</span>${renderVarChip('a', 2, st.solved[1])}<span>&times;</span>${renderVarChip('b', 2, st.solved[2])}<span>)</span></span><span class="m-bar"></span><span class="m-den">100</span></span></span>`,
+          chainNote: (st) => (st.solved[1] && st.solved[2] && st.solved[3])
+            ? { text: '✓ Rantaian lengkap (a=2, b=2, c=53) → sin x = (53 − 8) / 100 = 0.45', pending: false }
+            : { text: 'Rantaian Akhir: Perlukan a (P1), b (P2) dan c (P3)', pending: true },
+          relayBg: 'bg-p4',
+          relayDest: 'KOD MANGGA: 2-6-4-5',
+          stepsLabel: 'Jalan Kira (SHIFT → sin → [° ′ ″])',
+          steps: [
+            `Ganti <strong><em>a</em>=2, <em>b</em>=2, <em>c</em>=53</strong>: <span class="math">sin <em>x</em> = <span class="m-frac"><span class="m-num">53 &minus; (2 &times; 2 &times; 2)</span><span class="m-bar"></span><span class="m-den">100</span></span> = <span class="m-frac"><span class="m-num">45</span><span class="m-bar"></span><span class="m-den">100</span></span> = 0.45</span>`,
+            `Tekan <span class="gp-calc-kbd">SHIFT</span> &rarr; <span class="gp-calc-kbd">sin</span> &rarr; <strong>0.45</strong> &rarr; <span class="gp-calc-kbd">=</span> &rarr; <span class="gp-calc-kbd">&deg; &prime; &Prime;</span> &rArr; <strong>26&deg; 44&prime; 37&Prime;</strong>`,
+            `<strong><span class="math"><em>x</em> = 26&deg; 45&prime;</span></strong> &nbsp;&rarr;&nbsp; <strong>Kod Mangga: 2 - 6 - 4 - 5</strong> (37&Prime; &ge; 30&Prime; &rarr; +1&prime;)`,
           ],
-          winMsg: 'PETI BESI TERBUKA! sin⁻¹(0.45) = 26.74° = 26° 45\' — Resipi Rahsia Burger Ketam Rangup berjaya diselamatkan!',
-          evidenceLabel: 'Kod Peti Besi',
-          evidenceVal: '26° 45\'',
+          winMsg: 'PETI BESI TERBUKA! x = 26° 45′ (Kod Mangga 2-6-4-5) — Resipi Rahsia Burger Ketam Rangup berjaya diselamatkan!',
+          evidenceLabel: 'P4 · Peti Besi',
+          evidenceMain: '26° 45′',
+          evidenceVar: '2-6-4-5',
+          evidencePending: '__° __′',
+          varPending: 'Kod',
+          checkInput(rawDeg, rawMin) {
+            const dStr = String(rawDeg || '').trim().replace(/[^\d.-]/g, '');
+            const mStr = String(rawMin || '').trim().replace(/[^\d.-]/g, '');
+            if (!dStr || !mStr) return { empty: true, msg: 'Masukkan kedua-dua petak darjah (°) dan minit (′), atau klik "Langkah →".' };
+            const d = parseInt(dStr, 10);
+            const m = parseInt(mStr, 10);
+            if (d === 26 && m === 45) return { ok: true };
+            if (d === 26 && m === 44) {
+              return { ok: false, msg: 'Hampir tepat! Paparan ialah 26° 44′ 37″ — saat ialah 37″ (≥ 30″), wajib bundarkan +1′ → 26° 45′!' };
+            }
+            if (d === 63 && (m === 15 || m === 16)) {
+              return { ok: false, msg: 'Diagnostik: 63° 15′ ialah kos⁻¹(0.45)! Untuk peti besi ini, tekan SHIFT → sin → 0.45 → = → [° ′ ″].' };
+            }
+            if (d === 16 && (m === 51 || m === 52)) {
+              return { ok: false, msg: 'Diagnostik Rantaian: 16° 51′ berpunca daripada c = 37 (salah di P3)! Betulkan c = 53 → sin x = 0.45.' };
+            }
+            return { ok: false, msg: 'Kunci gagal! Semak sin x = (53 − 8)/100 = 0.45, tekan SHIFT → sin → 0.45 → = → [° ′ ″].' };
+          },
         },
       };
 
       const gameState = {
         clue: 1,
         selectedTeam: 0,
-        scores: [0, 0, 0, 0],
+        scores: [0, 0, 0, 0, 0],
         solved: { 1: false, 2: false, 3: false, 4: false },
-        wrongPicks: { 1: [], 2: [], 3: [], 4: [] },
+        stepsShown: { 1: 0, 2: 0, 3: 0, 4: 0 },
+        draftInputs: { 1: '', 2: '', 3: '', 4: ['', ''] },
         feedback: null, // { type: 'win'|'miss', text: '' }
         timerRem: 35,
         timerRunning: false,
@@ -7311,7 +7764,6 @@ Kumpulan 4</textarea>
       function playStampSfx() {
         const ctx = getAudio();
         if (!ctx) return;
-        // Dramatic rubber stamp thud + bright confirmation note
         const thud = ctx.createOscillator();
         const tg = ctx.createGain();
         thud.type = 'sine';
@@ -7365,7 +7817,7 @@ Kumpulan 4</textarea>
         if (document.body.classList.contains('mode-instant')) return;
         const rect = confettiCanvas.parentElement.getBoundingClientRect();
         confettiCanvas.width = rect.width || 1200;
-        confettiCanvas.height = rect.height || 680;
+        confettiCanvas.height = rect.height || 720;
         const palette = ['#fde047', '#2dd4bf', '#fb923c', '#f472b6', '#818cf8', '#ffffff'];
         confettiParticles = Array.from({ length: 80 }, () => ({
           x: confettiCanvas.width * (0.2 + Math.random() * 0.6),
@@ -7446,24 +7898,29 @@ Kumpulan 4</textarea>
 
       function getGameTeamNames() {
         const segs = getSegments();
-        return [0, 1, 2, 3].map((i) => segs[i] || `Kumpulan ${i + 1}`);
+        const names = segs.slice(0, 6);
+        while (gameState.scores.length < names.length) gameState.scores.push(0);
+        return names;
       }
 
       function selectGameTeam(idx) {
-        gameState.selectedTeam = Math.max(0, Math.min(3, idx));
+        const names = getGameTeamNames();
+        gameState.selectedTeam = Math.max(0, Math.min(names.length - 1, idx));
         renderGameScoreboard();
       }
 
       function renderGameScoreboard() {
         const names = getGameTeamNames();
+        if (gameState.selectedTeam >= names.length) gameState.selectedTeam = 0;
+        gameScoreboard.style.setProperty('--team-count', String(names.length));
         gameScoreboard.innerHTML = names.map((name, i) => `
-          <div class="team-pill ${gameState.selectedTeam === i ? 'is-selected' : ''}" data-select-team="${i}" role="button" tabindex="0">
+          <div class="team-pill ${gameState.selectedTeam === i ? 'is-selected' : ''}" data-select-team="${i}" role="button" tabindex="0" title="${name}">
             <div class="team-info">
-              <span class="team-dot" style="background:${TEAM_COLORS[i]};"></span>
+              <span class="team-dot" style="background:${TEAM_COLORS[i % TEAM_COLORS.length]};"></span>
               <span class="team-name">${name}</span>
             </div>
             <div class="team-right">
-              <span class="team-pts">${gameState.scores[i]}</span>
+              <span class="team-pts">${gameState.scores[i] || 0}</span>
               <button type="button" class="team-plus" data-add-pts="${i}" title="Tambah 50 mata bonus">+50</button>
             </div>
           </div>
@@ -7479,7 +7936,7 @@ Kumpulan 4</textarea>
           btn.addEventListener('click', (ev) => {
             ev.stopPropagation();
             const idx = Number(btn.getAttribute('data-add-pts'));
-            gameState.scores[idx] += 50;
+            gameState.scores[idx] = (gameState.scores[idx] || 0) + 50;
             playTick();
             renderGameScoreboard();
           });
@@ -7505,47 +7962,57 @@ Kumpulan 4</textarea>
             <div class="suspect-card ${isElim ? 'is-cleared' : ''} ${isCulprit ? 'is-culprit' : ''}">
               <div class="suspect-avatar"><img src="assets/characters/${s.id}.jpg" alt="${s.name}" /></div>
               <div class="suspect-meta">
+                <span class="suspect-code">${s.code}</span>
                 <div class="suspect-name">${s.name}</div>
                 <div class="suspect-role">${s.role}</div>
                 <div class="suspect-traits">
-                  <div class="trait-row ${locCls}"><span class="trait-k">Zon</span><span class="trait-v">${s.loc}</span></div>
-                  <div class="trait-row ${lockCls}"><span class="trait-k">Loker</span><span class="trait-v">${s.locker}</span></div>
-                  <div class="trait-row ${angCls}"><span class="trait-k">Pintu</span><span class="trait-v">${s.angle}</span></div>
+                  <div class="trait-row ${locCls}"><span class="trait-k"><span class="trait-p p1">P1</span> Zon Warung</span><span class="trait-v">${s.loc}</span></div>
+                  <div class="trait-row ${lockCls}"><span class="trait-k"><span class="trait-p p2">P2</span> Kod Loker</span><span class="trait-v">${s.locker}</span></div>
+                  <div class="trait-row ${angCls}"><span class="trait-k"><span class="trait-p p3">P3</span> Sudut Pintu</span><span class="trait-v">${s.angle}</span></div>
                 </div>
               </div>
-              <div class="suspect-stamp"><span class="stamp-ink">DIKECUALIKAN!</span></div>
+              <div class="suspect-stamp"><span class="stamp-ink">DIKECUALIKAN (P${s.eliminatedBy || ''})</span></div>
               <span class="culprit-banner">PELAKU SEBENAR!</span>
             </div>
           `;
         }).join('');
 
-        clueStrip.innerHTML = [1, 2, 3, 4].map((n) => {
+        clueStrip.innerHTML = [1, 2, 3, 4].map((n, idx) => {
           const c = CLUES[n];
           const ok = gameState.solved[n];
-          return `
-            <div class="clue-slot ${ok ? 'is-found' : ''}">
-              ${c.evidenceLabel}
-              <span>${ok ? c.evidenceVal : '???'}</span>
+          const isCurr = gameState.clue === n;
+          const cell = `
+            <div class="clue-slot ${ok ? 'is-found' : ''} ${isCurr ? 'is-current' : ''}" data-jump-clue="${n}" role="button" tabindex="0">
+              <div>${c.evidenceLabel}</div>
+              <div class="clue-slot-main">
+                <span>${ok ? c.evidenceMain : c.evidencePending}</span>
+                <span class="clue-var-tag">${ok ? c.evidenceVar : c.varPending}</span>
+              </div>
             </div>
           `;
+          return idx < 3 ? cell + '<div class="clue-arrow">&rarr;</div>' : cell;
         }).join('');
+
+        clueStrip.querySelectorAll('[data-jump-clue]').forEach((el) => {
+          el.addEventListener('click', () => switchMission(Number(el.getAttribute('data-jump-clue'))));
+        });
       }
 
       function showVictoryPodium() {
         stopGameTimer();
         const names = getGameTeamNames();
-        const ranked = names.map((name, i) => ({ name, pts: gameState.scores[i], color: TEAM_COLORS[i] }))
+        const ranked = names.map((name, i) => ({ name, pts: gameState.scores[i] || 0, color: TEAM_COLORS[i % TEAM_COLORS.length] }))
                             .sort((a, b) => b.pts - a.pts);
         const topPts = ranked[0].pts;
         const winners = ranked.filter((r) => r.pts === topPts).map((r) => r.name).join(' & ');
         podiumWinnerText.textContent = topPts > 0
           ? `Pasukan Detektif Terbaik: ${winners} (${topPts} mata)`
-          : 'Tahniah! Seluruh Kelas Berjaya Menyelesaikan Kes!';
+          : 'Tahniah! Seluruh Kelas Berjaya Menyelesaikan Misi Berangkai!';
         podiumScoresGrid.innerHTML = ranked.map((r, idx) => `
           <div class="podium-card ${idx === 0 && topPts > 0 ? 'is-first' : ''}">
-            <div style="font-family:var(--font-mono);font-size:12px;font-weight:800;color:${r.color};margin-bottom:4px;">TEMPAT #${idx + 1}</div>
-            <div style="font-family:var(--font-display);font-size:19px;font-weight:800;color:#ffffff;">${r.name}</div>
-            <div style="font-family:var(--font-mono);font-size:26px;font-weight:800;color:#fde047;margin-top:3px;">${r.pts}</div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:800;color:${r.color};margin-bottom:3px;">TEMPAT #${idx + 1}</div>
+            <div style="font-family:var(--font-display);font-size:16.5px;font-weight:800;color:#ffffff;">${r.name}</div>
+            <div style="font-family:var(--font-mono);font-size:24px;font-weight:800;color:#fde047;margin-top:2px;">${r.pts}</div>
           </div>
         `).join('');
         gamePodium.classList.add('is-shown');
@@ -7553,12 +8020,103 @@ Kumpulan 4</textarea>
         launchConfetti();
       }
 
+      function markClueSolved(n) {
+        const c = CLUES[n];
+        if (!gameState.solved[n]) {
+          stopGameTimer();
+          gameState.solved[n] = true;
+          gameState.stepsShown[n] = c.steps.length;
+          gameState.scores[gameState.selectedTeam] = (gameState.scores[gameState.selectedTeam] || 0) + c.pts;
+          if (n === 1) gameState.draftInputs[1] = '2';
+          if (n === 2) gameState.draftInputs[2] = '2';
+          if (n === 3) gameState.draftInputs[3] = '53.1';
+          if (n === 4) gameState.draftInputs[4] = ['26', '45'];
+          gameState.feedback = { type: 'win', text: c.winMsg };
+          if (n === 4) {
+            playVictorySfx();
+            launchConfetti();
+            if (window.KBH && window.KBH.engine) window.KBH.engine.showReaction('victory', c.winMsg);
+          } else {
+            playStampSfx();
+            if (n === 3) {
+              launchConfetti();
+              if (window.KBH && window.KBH.engine) window.KBH.engine.showReaction('twist', c.winMsg);
+            } else if (window.KBH && window.KBH.engine) {
+              window.KBH.engine.showReaction('correct', c.winMsg);
+            }
+          }
+        }
+        renderCurrentMission();
+      }
+
+      function buildCheckBarHtml(n, isSolved) {
+        const c = CLUES[n];
+        const dis = isSolved ? 'disabled' : '';
+        if (n === 1) {
+          const val = isSolved ? '2' : gameState.draftInputs[1];
+          return `
+            <div class="gp-check-bar ${c.relayBg}">
+              <div class="gp-check-inputs">
+                <span>Zon / <em>a</em> =</span>
+                <input type="text" inputmode="decimal" class="gp-ans-input sm" id="gpInputMain" value="${val}" placeholder="?" aria-label="Nilai a" ${dis} />
+                <button type="button" class="gp-verify-btn" id="gpVerifyBtn" ${dis}>${isSolved ? '✓ Disahkan' : 'Semak'}</button>
+              </div>
+              <span class="gp-relay-dest">${c.relayDest}</span>
+            </div>
+          `;
+        }
+        if (n === 2) {
+          const val = isSolved ? '2' : gameState.draftInputs[2];
+          return `
+            <div class="gp-check-bar ${c.relayBg}">
+              <div class="gp-check-inputs">
+                <span>Kod =</span>
+                <input type="text" class="gp-ans-input sm" id="gpInputMain" value="${val}" placeholder="b" aria-label="Nilai b" ${dis} />
+                <span class="math">${buildSurdHTML('3')}</span>
+                <button type="button" class="gp-verify-btn" id="gpVerifyBtn" ${dis}>${isSolved ? '✓ Disahkan' : 'Semak'}</button>
+              </div>
+              <span class="gp-relay-dest">${c.relayDest}</span>
+            </div>
+          `;
+        }
+        if (n === 3) {
+          const val = isSolved ? '53.1' : gameState.draftInputs[3];
+          return `
+            <div class="gp-check-bar ${c.relayBg}">
+              <div class="gp-check-inputs">
+                <span>&theta; =</span>
+                <input type="text" inputmode="decimal" class="gp-ans-input" id="gpInputMain" value="${val}" placeholder="?" aria-label="Sudut theta" ${dis} />
+                <span>&deg;</span>
+                ${isSolved ? '<span style="font-size:13px;color:#9a3412;">&rarr; <em>c</em> = 53</span>' : ''}
+                <button type="button" class="gp-verify-btn" id="gpVerifyBtn" ${dis}>${isSolved ? '✓ Disahkan' : 'Semak'}</button>
+              </div>
+              <span class="gp-relay-dest">${c.relayDest}</span>
+            </div>
+          `;
+        }
+        const [dVal, mVal] = isSolved ? ['26', '45'] : gameState.draftInputs[4];
+        return `
+          <div class="gp-check-bar ${c.relayBg}">
+            <div class="gp-check-inputs">
+              <span>&#9733; Kod (<em>x</em>):</span>
+              <input type="text" inputmode="numeric" maxlength="2" class="gp-ans-input sm" id="gpInputDeg" value="${dVal}" placeholder="°" aria-label="Darjah x" ${dis} />
+              <span>&deg;</span>
+              <input type="text" inputmode="numeric" maxlength="2" class="gp-ans-input sm" id="gpInputMin" value="${mVal}" placeholder="′" aria-label="Minit x" ${dis} />
+              <span>&prime;</span>
+              <button type="button" class="gp-verify-btn" id="gpVerifyBtn" ${dis}>${isSolved ? '✓ Terbuka!' : 'Buka Kunci'}</button>
+            </div>
+            <span class="gp-relay-dest">${isSolved ? '2 - 6 - 4 - 5' : 'Darjah & Minit'}</span>
+          </div>
+        `;
+      }
+
       function renderCurrentMission() {
         const n = gameState.clue;
         const c = CLUES[n];
         const isSolved = gameState.solved[n];
-        const wrongs = gameState.wrongPicks[n];
+        const shown = gameState.stepsShown[n] || 0;
         const names = getGameTeamNames();
+        const note = c.chainNote(gameState);
 
         missionTabs.forEach((t) => {
           const m = Number(t.getAttribute('data-mission'));
@@ -7568,41 +8126,61 @@ Kumpulan 4</textarea>
         renderGameScoreboard();
         renderSuspectBoard();
 
-        const optsHtml = c.options.map((opt) => {
-          const isOk = isSolved && opt.ok;
-          const isBad = wrongs.includes(opt.id);
-          return `
-            <button type="button" class="m-opt-btn ${isOk ? 'is-correct' : ''} ${isBad ? 'is-wrong' : ''}" data-mopt="${opt.id}" ${isSolved ? 'disabled' : ''}>
-              <span class="m-opt-left">
-                <span class="m-opt-letter">${opt.id}</span>
-                <span class="m-opt-val">${opt.valHtml}</span>
-              </span>
-              <span class="m-opt-hint">${opt.tag}</span>
-            </button>
-          `;
-        }).join('');
+        const stepsHtml = shown === 0
+          ? `<div class="gp-step-empty">Bincang jawapan kumpulan di lembaran kerja, masukkan di atas untuk <strong>Semak</strong>, atau klik <strong>Langkah &rarr;</strong> untuk paparkan jalan kira.</div>`
+          : c.steps.slice(0, shown).map((html, idx) => `
+              <div class="gp-step-item ${idx === c.steps.length - 1 ? 'is-final' : ''}">
+                <span class="gp-step-num">${idx + 1}</span>
+                <div>${html}</div>
+              </div>
+            `).join('');
 
         const fb = gameState.feedback;
         const fbHtml = fb
           ? `<div class="mystery-feedback is-shown ${fb.type === 'win' ? 'is-win' : 'is-miss'}">${fb.text}</div>`
-          : `<div class="mystery-feedback is-shown" style="background:#f1f5f9;color:var(--slate);border-color:#cbd5e1;">Giliran aktif: <strong style="color:var(--navy);">${names[gameState.selectedTeam]}</strong> (+${c.pts} mata jika tepat &middot; klik <strong>+50</strong> untuk kumpulan lain yang turut tepat).</div>`;
+          : `<div class="mystery-feedback is-shown" style="background:#f1f5f9;color:var(--slate);border-color:#cbd5e1;">Giliran aktif: <strong style="color:var(--navy);">${names[gameState.selectedTeam]}</strong> (+${c.pts} mata &middot; klik <strong>+50</strong> untuk kumpulan lain yang turut tepat).</div>`;
 
         const nextBtnHtml = isSolved
-          ? `<button type="button" class="gp-fire-btn" id="gpNextClueBtn">${n < 4 ? `Ke Petunjuk ${n + 1} →` : '★ Lihat Podium & Resipi Rahsia'}</button>`
+          ? `<button type="button" class="gp-fire-btn" id="gpNextClueBtn">${n < 4 ? `Bawa Pemboleh Ubah ke Petunjuk ${n + 1} &rarr;` : '&#9733; Lihat Podium &amp; Resipi Rahsia'}</button>`
           : '';
 
         gamePanel.innerHTML = `
-          <div style="display:flex;flex-direction:column;gap:7px;">
+          <div class="gp-top-stack">
             <div class="gp-badge-row">
-              <span class="gp-sp" style="background:${c.spBg};">${c.sp}</span>
+              <div class="gp-badges-left">
+                <span class="gp-sp" style="background:${c.spBg};">${c.sp}</span>
+                <span class="gp-tool-pill ${c.toolCls}">${c.toolLabel}</span>
+                <span class="gp-chain-pill ${c.isFinalChain ? 'is-final' : ''}">${c.chainTag}</span>
+              </div>
               <div class="gp-timer-pill ${gameState.timerRem <= 10 ? 'is-warn' : ''}" id="gpTimerPill">
                 <span id="gpTimerTxt">00:${String(gameState.timerRem).padStart(2, '0')}</span>
                 <button type="button" class="gp-timer-btn" id="gpTimerBtn">${gameState.timerRunning ? 'Jeda' : 'Mula'}</button>
               </div>
             </div>
-            <h4 class="gp-title">${c.title}</h4>
+
+            <div class="gp-title-row">
+              <h4 class="gp-title">${c.title}</h4>
+            </div>
             <p class="gp-brief">${c.brief}</p>
-            <div class="mystery-options">${optsHtml}</div>
+
+            <div class="gp-eq-card" style="border-left-color:${c.accent};">
+              <div class="gp-eq-main">${c.eqHtml(gameState)}</div>
+              <span class="gp-eq-chain-note ${note.pending ? 'is-pending' : ''}">${note.text}</span>
+            </div>
+
+            ${buildCheckBarHtml(n, isSolved)}
+
+            <div class="gp-steps-box">
+              <div class="gp-steps-head">
+                <span class="gp-steps-lbl">${c.stepsLabel} (${shown}/${c.steps.length})</span>
+                <div class="gp-steps-btns">
+                  <button type="button" class="gp-step-btn" id="gpStepNextBtn" ${shown >= c.steps.length ? 'disabled' : ''}>${shown === c.steps.length - 1 ? 'Langkah Akhir & Sahkan ✓' : shown >= c.steps.length ? 'Lengkap ✓' : 'Langkah →'}</button>
+                  ${!isSolved ? '<button type="button" class="gp-step-btn is-ghost" id="gpSolveAllBtn">Sahkan Semua</button>' : ''}
+                </div>
+              </div>
+              <div class="gp-steps-list">${stepsHtml}</div>
+            </div>
+
             ${fbHtml}
           </div>
           ${nextBtnHtml ? `<div class="gp-action-row">${nextBtnHtml}</div>` : ''}
@@ -7610,40 +8188,73 @@ Kumpulan 4</textarea>
 
         document.getElementById('gpTimerBtn').addEventListener('click', toggleGameTimer);
 
-        gamePanel.querySelectorAll('[data-mopt]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            if (gameState.solved[n]) return;
-            const pickId = btn.getAttribute('data-mopt');
-            const opt = c.options.find((o) => o.id === pickId);
-            if (!opt) return;
-
-            if (opt.ok) {
-              stopGameTimer();
-              gameState.solved[n] = true;
-              gameState.scores[gameState.selectedTeam] += c.pts;
-              gameState.feedback = { type: 'win', text: c.winMsg };
-              if (n === 4) {
-                playVictorySfx();
-                launchConfetti();
-                if (window.KBH && window.KBH.engine) window.KBH.engine.showReaction('victory', c.winMsg);
-              } else {
-                playStampSfx();
-                if (n === 3) {
-                  launchConfetti();
-                  if (window.KBH && window.KBH.engine) window.KBH.engine.showReaction('twist', c.winMsg);
-                } else if (window.KBH && window.KBH.engine) {
-                  window.KBH.engine.showReaction('correct', c.winMsg);
-                }
-              }
-            } else {
-              if (!gameState.wrongPicks[n].includes(pickId)) gameState.wrongPicks[n].push(pickId);
-              gameState.feedback = { type: 'miss', text: opt.missMsg };
+        function handleVerify() {
+          if (gameState.solved[n]) return;
+          let res;
+          if (n === 4) {
+            const dEl = document.getElementById('gpInputDeg');
+            const mEl = document.getElementById('gpInputMin');
+            gameState.draftInputs[4] = [dEl ? dEl.value : '', mEl ? mEl.value : ''];
+            res = c.checkInput(gameState.draftInputs[4][0], gameState.draftInputs[4][1]);
+          } else {
+            const el = document.getElementById('gpInputMain');
+            gameState.draftInputs[n] = el ? el.value : '';
+            res = c.checkInput(gameState.draftInputs[n]);
+          }
+          if (res.ok) {
+            markClueSolved(n);
+          } else {
+            gameState.feedback = { type: 'miss', text: res.msg };
+            if (!res.empty) {
               playMissSfx();
-              if (window.KBH && window.KBH.engine) window.KBH.engine.showReaction('wrong', opt.missMsg);
+              if (window.KBH && window.KBH.engine) window.KBH.engine.showReaction('wrong', res.msg);
             }
             renderCurrentMission();
+          }
+        }
+
+        const verifyBtn = document.getElementById('gpVerifyBtn');
+        if (verifyBtn) verifyBtn.addEventListener('click', handleVerify);
+
+        const mainInp = document.getElementById('gpInputMain');
+        if (mainInp) {
+          mainInp.addEventListener('input', () => { gameState.draftInputs[n] = mainInp.value; });
+          mainInp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); handleVerify(); }
           });
-        });
+        }
+        const degInp = document.getElementById('gpInputDeg');
+        const minInp = document.getElementById('gpInputMin');
+        if (degInp && minInp) {
+          const syncPair = () => { gameState.draftInputs[4] = [degInp.value, minInp.value]; };
+          degInp.addEventListener('input', syncPair);
+          minInp.addEventListener('input', syncPair);
+          degInp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); minInp.focus(); }
+          });
+          minInp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); handleVerify(); }
+          });
+        }
+
+        const stepNextBtn = document.getElementById('gpStepNextBtn');
+        if (stepNextBtn) {
+          stepNextBtn.addEventListener('click', () => {
+            const nextCount = Math.min(c.steps.length, (gameState.stepsShown[n] || 0) + 1);
+            gameState.stepsShown[n] = nextCount;
+            if (nextCount >= c.steps.length) {
+              markClueSolved(n);
+            } else {
+              playTick();
+              renderCurrentMission();
+            }
+          });
+        }
+
+        const solveAllBtn = document.getElementById('gpSolveAllBtn');
+        if (solveAllBtn) {
+          solveAllBtn.addEventListener('click', () => markClueSolved(n));
+        }
 
         const nextBtn = document.getElementById('gpNextClueBtn');
         if (nextBtn) {
@@ -7663,10 +8274,12 @@ Kumpulan 4</textarea>
       }
 
       function resetAllGame() {
+        const teamCount = getGameTeamNames().length;
         gameState.clue = 1;
-        gameState.scores = [0, 0, 0, 0];
+        gameState.scores = Array(teamCount).fill(0);
         gameState.solved = { 1: false, 2: false, 3: false, 4: false };
-        gameState.wrongPicks = { 1: [], 2: [], 3: [], 4: [] };
+        gameState.stepsShown = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        gameState.draftInputs = { 1: '', 2: '', 3: '', 4: ['', ''] };
         gameState.feedback = null;
         resetGameTimer();
         gamePodium.classList.remove('is-shown');
