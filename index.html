@@ -6278,7 +6278,7 @@ G5 Kapten Lanun</textarea>
         <h2 class="podium-title">Resipi Burger Ketam Rangup Diselamatkan!</h2>
         <div class="podium-culprit-box">
           <span>Pelaku Sebenar: Pak Tarik (Juara Teh Tarik 40m) &middot; &ldquo;Ingatkan sirap teh tarik sebab lapar!&rdquo;</span>
-          <span class="podium-chain-summary">Rantaian Bukti: a = 2 (Zon 2) &rarr; b = 2 (2&radic;3) &rarr; c = 53 (53.1&deg;) &rarr; Kod Mangga: 2-6-4-5 (26&deg; 45&prime;)</span>
+          <span class="podium-chain-summary">Rantaian Bukti: a = 2 (Zon 2) &rarr; b = 2 (2&radic;3) &rarr; c = 53.1 (53.1&deg;) &rarr; Kod Mangga: 2-6-4-8 (26&deg; 48&prime;)</span>
         </div>
         <div class="podium-winner" id="podiumWinnerText">Pasukan Detektif Terbaik: Grup 1: Chef Spatula</div>
         <div class="podium-scores" id="podiumScoresGrid"></div>
@@ -7656,17 +7656,17 @@ G5 Kapten Lanun</textarea>
           steps: [
             `Ganti <strong><em>b</em> = 2</strong> (dari P2): <span class="math">kos &theta; = 0.3 &times; 2 = 0.6</span>`,
             `Tekan <span class="gp-calc-kbd">SHIFT</span> &rarr; <span class="gp-calc-kbd">cos</span> &rarr; <strong>0.6</strong> &rarr; <span class="gp-calc-kbd">=</span> &rArr; <strong>53.130&deg;</strong>`,
-            `<strong><span class="math">&theta; = 53.1&deg;</span> &rArr; Darjah bulat, <span class="math"><em>c</em> = 53</span></strong> &nbsp;(Bawa ke P4)`,
+            `<strong><span class="math">&theta; = 53.1&deg;</span> &rArr; <span class="math"><em>c</em> = 53.1</span></strong> &nbsp;(Terus bawa ke P4)`,
           ],
-          winMsg: 'PLOT TWIST TERDAHSYAT! θ = 53.1° (c = 53) → Pak Lang Tong (36.9°) DIKECUALIKAN (P3)! Pelaku sebenar ialah PAK TARIK!',
+          winMsg: 'PLOT TWIST TERDAHSYAT! θ = 53.1° (c = 53.1) → Pak Lang Tong (36.9°) DIKECUALIKAN (P3)! Pelaku sebenar ialah PAK TARIK!',
           evidenceLabel: 'P3 · Sudut Pintu',
           evidenceMain: '53.1°',
-          evidenceVar: 'c = 53',
+          evidenceVar: 'c = 53.1',
           evidencePending: '___°',
           varPending: 'c = ?',
           checkInput(rawTheta) {
             const s = String(rawTheta || '').trim().replace(/[°\s]/g, '').replace(',', '.');
-            if (!s) return { empty: true, msg: 'Masukkan sudut θ (1 t.p., cth: 53.1) atau klik "Langkah →".' };
+            if (!s) return { empty: true, msg: 'Masukkan sudut θ (1 tempat perpuluhan) atau klik "Langkah →".' };
             const v = parseFloat(s);
             if (Math.abs(v - 53.1) < 0.06 || Math.abs(v - 53.13) < 0.05) return { ok: true };
             if (Math.abs(v - 36.9) < 0.25 || v === 37) {
@@ -7692,22 +7692,22 @@ G5 Kapten Lanun</textarea>
           pts: 200,
           title: 'Petunjuk 4: Peti Besi Tauke K. Tam',
           brief: 'Gantikan <span class="gm-var-mini var-a">a</span>, <span class="gm-var-mini var-b">b</span> dan <span class="gm-var-mini var-c">c</span> untuk mencari sudut kod peti besi <strong><em>x</em></strong> dalam <strong>darjah &amp; minit terdekat</strong> (<span class="gp-calc-kbd">&deg; &prime; &Prime;</span>):',
-          eqHtml: (st) => `<span class="math"><span>sin <em>x</em> =</span><span class="m-frac"><span class="m-num">${renderVarChip('c', 53, st.solved[3])}<span>&minus; (2 &times;</span>${renderVarChip('a', 2, st.solved[1])}<span>&times;</span>${renderVarChip('b', 2, st.solved[2])}<span>)</span></span><span class="m-bar"></span><span class="m-den">100</span></span></span>`,
+          eqHtml: (st) => `<span class="math"><span>sin <em>x</em> =</span><span class="m-frac"><span class="m-num">${renderVarChip('c', '53.1', st.solved[3])}<span>&minus; (2 &times;</span>${renderVarChip('a', 2, st.solved[1])}<span>&times;</span>${renderVarChip('b', 2, st.solved[2])}<span>)</span></span><span class="m-bar"></span><span class="m-den">100</span></span></span>`,
           chainNote: (st) => (st.solved[1] && st.solved[2] && st.solved[3])
-            ? { text: '✓ Rantaian lengkap (a=2, b=2, c=53) → sin x = (53 − 8) / 100 = 0.45', pending: false }
+            ? { text: '✓ Rantaian lengkap (a=2, b=2, c=53.1) → sin x = (53.1 − 8) / 100 = 0.451', pending: false }
             : { text: 'Rantaian Akhir: Perlukan a (P1), b (P2) dan c (P3)', pending: true },
           relayBg: 'bg-p4',
-          relayDest: 'KOD MANGGA: 2-6-4-5',
+          relayDest: 'KOD MANGGA: 2-6-4-8',
           stepsLabel: 'Jalan Kira (SHIFT → sin → [° ′ ″])',
           steps: [
-            `Ganti <strong><em>a</em>=2, <em>b</em>=2, <em>c</em>=53</strong>: <span class="math">sin <em>x</em> = <span class="m-frac"><span class="m-num">53 &minus; (2 &times; 2 &times; 2)</span><span class="m-bar"></span><span class="m-den">100</span></span> = <span class="m-frac"><span class="m-num">45</span><span class="m-bar"></span><span class="m-den">100</span></span> = 0.45</span>`,
-            `Tekan <span class="gp-calc-kbd">SHIFT</span> &rarr; <span class="gp-calc-kbd">sin</span> &rarr; <strong>0.45</strong> &rarr; <span class="gp-calc-kbd">=</span> &rarr; <span class="gp-calc-kbd">&deg; &prime; &Prime;</span> &rArr; <strong>26&deg; 44&prime; 37&Prime;</strong>`,
-            `<strong><span class="math"><em>x</em> = 26&deg; 45&prime;</span></strong> &nbsp;&rarr;&nbsp; <strong>Kod Mangga: 2 - 6 - 4 - 5</strong> (37&Prime; &ge; 30&Prime; &rarr; +1&prime;)`,
+            `Ganti <strong><em>a</em>=2, <em>b</em>=2, <em>c</em>=53.1</strong>: <span class="math">sin <em>x</em> = <span class="m-frac"><span class="m-num">53.1 &minus; (2 &times; 2 &times; 2)</span><span class="m-bar"></span><span class="m-den">100</span></span> = <span class="m-frac"><span class="m-num">45.1</span><span class="m-bar"></span><span class="m-den">100</span></span> = 0.451</span>`,
+            `Tekan <span class="gp-calc-kbd">SHIFT</span> &rarr; <span class="gp-calc-kbd">sin</span> &rarr; <strong>0.451</strong> &rarr; <span class="gp-calc-kbd">=</span> &rarr; <span class="gp-calc-kbd">&deg; &prime; &Prime;</span> &rArr; <strong>26&deg; 48&prime; 28&Prime;</strong>`,
+            `<strong><span class="math"><em>x</em> = 26&deg; 48&prime;</span></strong> &nbsp;&rarr;&nbsp; <strong>Kod Mangga: 2 - 6 - 4 - 8</strong> (28&Prime; &lt; 30&Prime; &rarr; kekal 48&prime;)`,
           ],
-          winMsg: 'PETI BESI TERBUKA! x = 26° 45′ (Kod Mangga 2-6-4-5) — Resipi Rahsia Burger Ketam Rangup berjaya diselamatkan!',
+          winMsg: 'PETI BESI TERBUKA! x = 26° 48′ (Kod Mangga 2-6-4-8) — Resipi Rahsia Burger Ketam Rangup berjaya diselamatkan!',
           evidenceLabel: 'P4 · Peti Besi',
-          evidenceMain: '26° 45′',
-          evidenceVar: '2-6-4-5',
+          evidenceMain: '26° 48′',
+          evidenceVar: '2-6-4-8',
           evidencePending: '__° __′',
           varPending: 'Kod',
           checkInput(rawDeg, rawMin) {
@@ -7716,17 +7716,20 @@ G5 Kapten Lanun</textarea>
             if (!dStr || !mStr) return { empty: true, msg: 'Masukkan kedua-dua petak darjah (°) dan minit (′), atau klik "Langkah →".' };
             const d = parseInt(dStr, 10);
             const m = parseInt(mStr, 10);
-            if (d === 26 && m === 45) return { ok: true };
-            if (d === 26 && m === 44) {
-              return { ok: false, msg: 'Hampir tepat! Paparan ialah 26° 44′ 37″ — saat ialah 37″ (≥ 30″), wajib bundarkan +1′ → 26° 45′!' };
+            if (d === 26 && m === 48) return { ok: true };
+            if (d === 26 && m === 49) {
+              return { ok: false, msg: 'Hampir tepat! Paparan ialah 26° 48′ 28″ — saat ialah 28″ (< 30″), jadi kekal 26° 48′!' };
             }
-            if (d === 63 && (m === 15 || m === 16)) {
-              return { ok: false, msg: 'Diagnostik: 63° 15′ ialah kos⁻¹(0.45)! Untuk peti besi ini, tekan SHIFT → sin → 0.45 → = → [° ′ ″].' };
+            if (d === 26 && m === 45) {
+              return { ok: false, msg: '26° 45′ ialah jika bundarkan c = 53! Gantikan terus c = 53.1 → sin x = 0.451 → 26° 48′.' };
             }
-            if (d === 16 && (m === 51 || m === 52)) {
-              return { ok: false, msg: 'Diagnostik Rantaian: 16° 51′ berpunca daripada c = 37 (salah di P3)! Betulkan c = 53 → sin x = 0.45.' };
+            if (d === 63 && (m === 11 || m === 12)) {
+              return { ok: false, msg: 'Diagnostik: 63° 12′ ialah kos⁻¹(0.451)! Untuk peti besi ini, tekan SHIFT → sin → 0.451 → = → [° ′ ″].' };
             }
-            return { ok: false, msg: 'Kunci gagal! Semak sin x = (53 − 8)/100 = 0.45, tekan SHIFT → sin → 0.45 → = → [° ′ ″].' };
+            if (d === 16 && (m === 47 || m === 48)) {
+              return { ok: false, msg: 'Diagnostik Rantaian: 16° 48′ berpunca daripada c = 36.9 (salah di P3)! Betulkan c = 53.1 → sin x = 0.451.' };
+            }
+            return { ok: false, msg: 'Kunci gagal! Semak sin x = (53.1 − 8)/100 = 0.451, tekan SHIFT → sin → 0.451 → = → [° ′ ″].' };
           },
         },
       };
@@ -8030,7 +8033,7 @@ G5 Kapten Lanun</textarea>
           if (n === 1) gameState.draftInputs[1] = '2';
           if (n === 2) gameState.draftInputs[2] = '2';
           if (n === 3) gameState.draftInputs[3] = '53.1';
-          if (n === 4) gameState.draftInputs[4] = ['26', '45'];
+          if (n === 4) gameState.draftInputs[4] = ['26', '48'];
           gameState.feedback = { type: 'win', text: c.winMsg };
           if (n === 4) {
             playVictorySfx();
@@ -8087,14 +8090,14 @@ G5 Kapten Lanun</textarea>
                 <span>&theta; =</span>
                 <input type="text" inputmode="decimal" class="gp-ans-input" id="gpInputMain" value="${val}" placeholder="?" aria-label="Sudut theta" ${dis} />
                 <span>&deg;</span>
-                ${isSolved ? '<span style="font-size:13px;color:#9a3412;">&rarr; <em>c</em> = 53</span>' : ''}
+                ${isSolved ? '<span style="font-size:13px;color:#9a3412;">&rarr; <em>c</em> = 53.1</span>' : ''}
                 <button type="button" class="gp-verify-btn" id="gpVerifyBtn" ${dis}>${isSolved ? '✓ Disahkan' : 'Semak'}</button>
               </div>
               <span class="gp-relay-dest">${c.relayDest}</span>
             </div>
           `;
         }
-        const [dVal, mVal] = isSolved ? ['26', '45'] : gameState.draftInputs[4];
+        const [dVal, mVal] = isSolved ? ['26', '48'] : gameState.draftInputs[4];
         return `
           <div class="gp-check-bar ${c.relayBg}">
             <div class="gp-check-inputs">
@@ -8105,7 +8108,7 @@ G5 Kapten Lanun</textarea>
               <span>&prime;</span>
               <button type="button" class="gp-verify-btn" id="gpVerifyBtn" ${dis}>${isSolved ? '✓ Terbuka!' : 'Buka Kunci'}</button>
             </div>
-            <span class="gp-relay-dest">${isSolved ? '2 - 6 - 4 - 5' : 'Darjah & Minit'}</span>
+            <span class="gp-relay-dest">${isSolved ? '2 - 6 - 4 - 8' : 'Darjah & Minit'}</span>
           </div>
         `;
       }
